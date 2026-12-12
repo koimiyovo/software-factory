@@ -13,4 +13,6 @@ curl localhost:8080/api/v1/status   # business endpoints live under /api/v{n}
 
 Modules: `domain` (model, primary and secondary ports) ← `application` (services) ; `infrastructure-*` (adapters, one module each) → `domain` ; `main` wires everything.
 
+Frontend: `/angular-factory:new-frontend` adds an Angular `frontend` module (neutral, Angular Material or Tailwind), built and checked by the same `./mvnw verify`. Then `cd frontend && PATH="$PWD/node:$PATH" npm start` serves it on http://localhost:4200, with `/api` and `/health` proxied to port 8080.
+
 See `CLAUDE.md` for the agent workflow and `docs/adr/` for architecture decisions.

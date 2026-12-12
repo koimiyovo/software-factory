@@ -16,6 +16,7 @@ This project is built with the software factory (`factory-core` and `kotlin-fact
 - Values: no primitive (`String`, `Int`, `UUID`, `Instant`…) in entities, commands, queries or port signatures; wrap them in `@JvmInline value class` value objects that validate in `init`.
 - HTTP: business controllers are mapped under `/api/v{n}` (`@RequestMapping(API_V1)`, see `infrastructure-api/.../ApiPaths.kt` and the rest-api-design skill); `RoutesVersioningTest` enforces it. The contract is spec-first in `infrastructure-api/src/main/resources/openapi.yaml`: `OpenApiCoverageTest` compares it with the routes, and route tests check responses with `OpenApiContract`. Errors are Problem Details: domain exceptions (`InvalidValueException`, `NotFoundException`, `ConflictException`) become 400/404/409 in `DomainExceptionHandler`.
 - Controller tests in `infrastructure-api` start a test context (`ApiTestApplication`) with fake use cases; `main` tests the real wiring.
+- Frontend, once `/angular-factory:new-frontend` has added `frontend/`: an Angular module built by `./mvnw verify` (ESLint with the factory rules, Knip, Vitest tests, build) with the Node that Maven downloads into `frontend/node`. Features follow the `angular-hexagonal` skill; API types are generated from `openapi.yaml` into `src/generated/api` (never edited, never committed). The pre-commit hook runs ESLint and Prettier on staged frontend files.
 
 ## Workflow
 
