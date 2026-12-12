@@ -6,9 +6,13 @@ disable-model-invocation: true
 
 # Onboard a repository
 
+## Before anything
+
+Check that the GitHub CLI is installed and signed in (`gh auth status`). If not, stop and tell the user to run `brew install gh` then `gh auth login`: the setup, to-spec and to-tickets skills all go through `gh`.
+
 ## Done by you
 
-1. Run `/mattpocock-skills:setup-matt-pocock-skills` and choose **GitHub** as the tracker and the default triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`).
+1. `/mattpocock-skills:setup-matt-pocock-skills` can only be started by the user: ask them to type it, choose **GitHub** as the tracker and the default triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`).
 2. If the repository was not created from the Ktor template, copy from the template (see new-ktor-api for where to find it): `.github/workflows/agent.yml`, `.github/workflows/review.yml`, `.github/workflows/claude.yml`, `.github/dependabot.yml`, `.claude/settings.json`, the `.githooks/pre-commit` hook with the `git-hooks` profile of the template's parent `pom.xml` (or `git config core.hooksPath .githooks`), and the template's `.editorconfig`. Add a CI workflow matching the project's build if it has none, and the Konsist `architecture-tests` if it is a Kotlin project.
 3. Commit these on a branch and open a pull request.
 
