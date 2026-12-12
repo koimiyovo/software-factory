@@ -16,7 +16,14 @@ An AI software factory for Kotlin applications, built on Claude Code. It speeds 
 
 The plugins are enabled per project, not for every Claude Code session on the machine.
 
-- **Projects created from the template** already declare the marketplaces and plugins in `.claude/settings.json`. Open the project in Claude Code and accept the prompt to install them. Nothing else to do.
+- **Projects created from the template** already declare the marketplaces and plugins in `.claude/settings.json`, but Claude Code does not install them by itself. Once per clone, open the project in Claude Code and accept the workspace trust dialog (this registers the marketplaces), quit, then run from the project's root:
+
+```bash
+claude plugin install mattpocock-skills@mattpocock --scope project
+claude plugin install kotlin-factory@software-factory --scope project
+```
+
+  Start a new session (or `/reload-plugins`) and check `/plugin`: both must show as enabled.
 - **An existing project**: run these commands from the project's root. They write to the project's `.claude/settings.json`, which you commit:
 
 ```bash
