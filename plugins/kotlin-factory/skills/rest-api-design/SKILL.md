@@ -37,7 +37,7 @@ Every error body is `application/problem+json` with `type`, `title`, `status`, `
 
 ## Versioning and contract
 
-- Every business endpoint lives under a versioned prefix `/api/v{n}/...` (`/api/v1/accounts`). Only technical endpoints (`/health`) sit outside it. In the Ktor template, add routes inside `route(apiVersion(n))` in `ApiRoutes.kt`; `RoutesVersioningTest` fails the build otherwise.
+- Every business endpoint lives under a versioned prefix `/api/v{n}/...` (`/api/v1/accounts`). Only technical endpoints (`/health`) sit outside it. In the Ktor template, add routes inside `route(apiVersion(n))` in `ApiRoutes.kt`; in the Spring Boot template, map controllers with `@RequestMapping(API_V1)`. `RoutesVersioningTest` fails the build otherwise.
 - Additive changes (new optional fields, new endpoints) stay in the current version. A breaking change opens the next version (`/api/v2/...`) next to the previous one, which keeps working until its clients have moved. Record the new version and the retirement plan of the old one in an ADR.
 - Keep the OpenAPI description in sync with the code in the same PR. A route without its OpenAPI entry is not done.
 

@@ -9,6 +9,7 @@ An AI software factory for Kotlin applications, built on Claude Code. It speeds 
 | `.claude-plugin/marketplace.json` | The `software-factory` Claude Code plugin marketplace |
 | `plugins/kotlin-factory/` | The `kotlin-factory` plugin: coding rules, skills and git guardrails |
 | `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, hexagonal modules, Konsist, ktlint and detekt in a pre-commit hook, CI, agent and review workflows |
+| `templates/spring-boot-api/` | The same with Spring Boot 4 (Spring MVC) instead of Ktor |
 | `docs/setup.md` | One-time setup steps |
 | `docs/workflow.md` | How a need becomes merged code |
 
@@ -40,7 +41,7 @@ Use `--scope local` instead to enable them in that project for you only, without
 git clone https://github.com/koimiyovo/software-factory ~/software-factory
 git clone https://github.com/mattpocock/skills ~/mattpocock-skills
 claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/kotlin-factory
-# then, in the session: /kotlin-factory:new-ktor-api
+# then, in the session: /kotlin-factory:new-ktor-api or /kotlin-factory:new-spring-boot-api
 ```
 
 Claude Code keeps the downloaded plugin files in its plugin cache under `~/.claude/plugins`, but they are only loaded in the projects that enable them.
@@ -67,7 +68,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Practice | Asked by | Enforced by |
 |---|---|---|
 | Formatting (ktlint `intellij_idea` style) and static analysis | `.editorconfig`, detekt config | pre-commit hook, CI backstop |
-| Block bodies, no default parameters, no comments, no `!!` | rules loaded at session start | Konsist tests, detekt |
+| Block bodies, no default parameters, no comments, no `!!`, one class or object per file | rules loaded at session start | Konsist tests, detekt |
 | Hexagonal layering, framework-free domain | `hexagonal-architecture` skill | Konsist tests |
 | TDD (red, green, refactor), Given-When-Then | `tdd`, `given-when-then` skills | review |
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |
@@ -82,7 +83,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 |---|---|
 | `implement-ticket` | Agent: one issue to one pull request |
 | `review-pull-request` | Agent: review a PR against its ticket and the standards |
-| `new-ktor-api` | Scaffold a new API from the template |
+| `new-ktor-api`, `new-spring-boot-api` | Scaffold a new API from a template |
 | `onboard-repo` | Connect a repository to the factory |
 | `tdd`, `given-when-then`, `branch-per-change` | How code and tests are written |
 | `hexagonal-architecture`, `kotlin-idioms`, `rest-api-design`, `dependency-hygiene`, `definition-of-done` | Standards |
