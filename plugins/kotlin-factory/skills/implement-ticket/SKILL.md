@@ -1,6 +1,6 @@
 ---
 name: implement-ticket
-description: Implement one GitHub issue end to end as the factory agent, from branch to pull request. Used by the Agent workflow when an issue is labeled ready-for-agent; also usable locally with an issue number.
+description: Implement one GitHub issue end to end as the factory agent, from branch to pull request. Used by the Agent workflow when a human adds the agent:implement label to an issue; also usable locally with an issue number.
 ---
 
 # Implement a ticket
@@ -9,9 +9,10 @@ You implement exactly one ticket and open one pull request. A human reviews and 
 
 ## 1. Understand
 
-1. `gh issue view <number> --comments`. Read the acceptance criteria, the blocking tickets and any linked spec.
-2. If a ticket it is blocked by is still open, or the acceptance criteria are missing or contradictory: comment on the issue explaining what is missing, remove the `ready-for-agent` label (`gh issue edit <number> --remove-label ready-for-agent --add-label needs-info`) and stop. Do not guess.
-3. Read `CLAUDE.md`, the glossary and the ADRs touching the area.
+1. `gh issue view <number> --comments`. If the issue is a spec (it has sub-issues or describes a whole feature rather than one slice), comment that specs are not implemented directly, remove `agent:implement` and stop.
+2. Read the acceptance criteria, the blocking tickets and any linked spec.
+3. If a ticket it is blocked by is still open, or the acceptance criteria are missing or contradictory: comment on the issue explaining what is missing, remove the trigger label (`gh issue edit <number> --remove-label agent:implement --add-label needs-info`) and stop. Do not guess.
+4. Read `CLAUDE.md`, the glossary and the ADRs touching the area.
 
 ## 2. Build it
 
