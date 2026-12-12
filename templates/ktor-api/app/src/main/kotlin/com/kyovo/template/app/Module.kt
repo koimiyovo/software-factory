@@ -1,5 +1,6 @@
 package com.kyovo.template.app
 
+import com.kyovo.template.app.http.apiRoutes
 import com.kyovo.template.app.http.healthRoutes
 import com.kyovo.template.app.http.installProblemDetails
 import io.ktor.serialization.kotlinx.json.json
@@ -14,6 +15,7 @@ fun Application.configure(dependencies: Dependencies) {
     }
     installProblemDetails()
     routing {
-        healthRoutes(dependencies.checkHealth)
+        healthRoutes(dependencies.checkHealth, "/health")
+        apiRoutes(dependencies)
     }
 }
