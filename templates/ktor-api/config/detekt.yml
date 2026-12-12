@@ -1,4 +1,6 @@
 style:
+  DataClassShouldBeImmutable:
+    active: true
   MaxLineLength:
     maxLineLength: 140
   ForbiddenComment:

@@ -14,7 +14,7 @@ Kotlin-specific practices. Naming, function size and reading order are in the `c
 
 ## Immutability
 
-- `val` over `var`. `List`, `Set`, `Map` over their mutable versions in every public signature.
+- `val` over `var`. `List`, `Set`, `Map` over their mutable versions in every public signature. The `immutability` rule gives the details; Konsist and detekt enforce it.
 - Data classes are immutable: change them with `copy`.
 
 ## Types carry meaning

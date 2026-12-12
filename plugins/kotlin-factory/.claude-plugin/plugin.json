@@ -1,6 +1,6 @@
 {
   "name": "kotlin-factory",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Kotlin coding rules, TDD and Given-When-Then tests, Domain-Driven Design in hexagonal modules, REST API design, git guardrails and the ticket-to-PR agent flow.",
   "license": "Apache-2.0",
   "dependencies": [
