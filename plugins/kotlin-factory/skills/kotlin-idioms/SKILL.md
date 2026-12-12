@@ -19,7 +19,7 @@ Kotlin-specific practices. Naming, function size and reading order are in the `c
 
 ## Types carry meaning
 
-- Wrap primitive values in `@JvmInline value class` value objects (`AccountId`, `Amount`) instead of passing raw `String` or `Long`; the `domain-driven-design` skill gives the rules.
+- Wrap primitive values in `@JvmInline value class` value objects (`AccountId`, `Amount`) instead of passing raw `String` or `Long`; the `domain-driven-design` skill gives the rules (text value objects normalize through a private constructor and an `operator fun invoke`).
 - Closed sets of cases are `enum class` or `sealed interface`, matched with an exhaustive `when` (no `else` branch on a sealed type).
 
 ## Errors

@@ -11,22 +11,33 @@ Where each piece goes (modules, ports, adapters, wiring) is the `hexagonal-archi
 
 | Block | Kotlin shape | Rule |
 |---|---|---|
-| Value object | `@JvmInline value class TaskTitle(val value: String)` | Immutable, compared by value, validates in `init` and throws an `InvalidValueException` subclass. Invalid means impossible to build. |
+| Value object | `@JvmInline value class TaskTitle private constructor(val value: String)` | Immutable, compared by value, validates in `init` and throws an `InvalidValueException` subclass. Invalid means impossible to build. Text is normalized first (see below). |
 | Entity | `class Task(val id: TaskId, ...)` | Has an identity (a value object id). Compared by id. |
 | Aggregate root | the entity the outside world talks to | Protects the invariants of everything inside it. Other aggregates hold its id, never the object. |
 | Domain exception | `class TaskNotFoundException(id: TaskId) : NotFoundException("Task ${id.value} does not exist.")` | Subclass `InvalidValueException` (400), `NotFoundException` (404) or `ConflictException` (409). The message is for humans and ends up in the problem `detail`. |
 
+### Value objects that wrap text
+
+A value object built from text normalizes its input before validating it. Its constructor is private; a companion `operator fun invoke` normalizes (trim, case…) and calls it, so `TaskTitle("  Buy milk ")` reads like a constructor and always yields a clean value. `init` validates the normalized value. Konsist checks the private constructor and the `invoke`.
+
 ```kotlin
 @JvmInline
-value class TaskTitle(val value: String) {
+value class TaskTitle private constructor(val value: String) {
     init {
-        if (value.isBlank() || value.length > MAX_LENGTH) {
-            throw InvalidTaskTitleException(value)
+        if (value.isEmpty()) {
+            throw BlankTaskTitleException()
+        }
+        if (value.length > MAX_LENGTH) {
+            throw TaskTitleTooLongException()
         }
     }
 
-    private companion object {
+    companion object {
         const val MAX_LENGTH = 200
+
+        operator fun invoke(raw: String): TaskTitle {
+            return TaskTitle(raw.trim())
+        }
     }
 }
 ```

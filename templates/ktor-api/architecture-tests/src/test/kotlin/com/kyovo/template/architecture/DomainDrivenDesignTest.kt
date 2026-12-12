@@ -124,8 +124,31 @@ class DomainDrivenDesignTest {
         }
     }
 
+    @Test
+    fun `when inspecting the text value objects then each one normalizes its input through a private constructor and an invoke factory`() {
+        // When
+        val textValueObjects = productionCode.classes().filter { isTextValueObject(it) }
+
+        // Then
+        textValueObjects.assertTrue(
+            strict = false,
+            additionalMessage = "Skill domain-driven-design: a text value object has a private constructor and an operator invoke.",
+        ) { valueObject ->
+            val hasPrivateConstructor = valueObject.primaryConstructor?.hasPrivateModifier == true
+            val companions = valueObject.objects(includeNested = false).filter { it.hasCompanionModifier }
+            val hasInvoke = companions.any { companion -> companion.functions().any { it.name == "invoke" && it.hasOperatorModifier } }
+            hasPrivateConstructor && hasInvoke
+        }
+    }
+
     private fun isPrimitiveHolder(type: KoClassDeclaration): Boolean {
         return type.hasValueModifier || type.hasEnumModifier || type.name.endsWith("Exception")
+    }
+
+    private fun isTextValueObject(type: KoClassDeclaration): Boolean {
+        val isDomainValueClass = type.resideInPackage("$BASE_PACKAGE.domain..") && type.hasValueModifier
+        val wrappedType = type.primaryConstructor?.parameters?.singleOrNull()?.type?.name
+        return isDomainValueClass && wrappedType == "String"
     }
 
     private fun isPrimitive(type: KoTypeDeclaration?): Boolean {

@@ -8,11 +8,11 @@ data class Account(val id: AccountId, val name: AccountName)
 
 // Yes: AccountId.kt
 @JvmInline
-value class AccountId(val value: String)
+value class AccountId(val value: UUID)
 
 // No: Account.kt
 data class Account(val id: AccountId, val name: AccountName)
-value class AccountId(val value: String)
+value class AccountId(val value: UUID)
 ```
 
 - Nested and sealed subtypes declared inside their parent stay in the parent's file: `sealed interface TransferResult { data object Done : TransferResult }`.
