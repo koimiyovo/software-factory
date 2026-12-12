@@ -1,15 +1,22 @@
 {
   "name": "software-factory",
-  "description": "AI software factory: Claude Code plugins that frame how Kotlin apps are specified, built and reviewed.",
+  "description": "AI software factory: Claude Code plugins that frame how apps are specified, built and reviewed.",
   "owner": {
     "name": "koimiyovo"
   },
-  "allowCrossMarketplaceDependenciesOn": ["mattpocock"],
+  "allowCrossMarketplaceDependenciesOn": [
+    "mattpocock"
+  ],
   "plugins": [
+    {
+      "name": "factory-core",
+      "source": "./plugins/factory-core",
+      "description": "Stack-independent core: ticket-to-PR agent flow, TDD, Given-When-Then, clean code, definition of done, shared coding rules, git guardrails."
+    },
     {
       "name": "kotlin-factory",
       "source": "./plugins/kotlin-factory",
-      "description": "Kotlin coding rules, TDD and Given-When-Then tests, hexagonal architecture, REST API design, git guardrails and the ticket-to-PR agent flow."
+      "description": "Kotlin stack: conventions, DDD in hexagonal modules (Konsist), REST API design, Ktor and Spring Boot templates. Depends on factory-core."
     }
   ]
 }

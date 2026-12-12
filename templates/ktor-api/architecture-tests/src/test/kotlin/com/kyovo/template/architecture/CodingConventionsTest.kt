@@ -65,7 +65,7 @@ class CodingConventionsTest {
 
         // Then
         files.assertTrue(
-            additionalMessage = "Rule one-class-per-file: move each top-level type to its own file named after it.",
+            additionalMessage = "Rule one-type-per-file: move each top-level type to its own file named after it.",
         ) { file ->
             val classes = file.classes(includeNested = false).size
             val interfaces = file.interfaces(includeNested = false).size

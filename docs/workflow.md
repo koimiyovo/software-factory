@@ -9,4 +9,4 @@
 6. **Decide.** You read the review, ask for changes by commenting `@claude <request>` on the PR if needed, and merge. The ticket closes and the card moves to **Done**.
 7. **Next.** Label the next ticket.
 
-For a new application, start with `/kotlin-factory:new-api` (Ktor or Spring Boot), then `/kotlin-factory:onboard-repo`, then step 1.
+For a new application, start with `/kotlin-factory:new-api` (Ktor or Spring Boot), then `/factory-core:onboard-repo`, then step 1.
