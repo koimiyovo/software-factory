@@ -38,8 +38,10 @@ Every error body is `application/problem+json` with `type`, `title`, `status`, `
 
 - Every business endpoint lives under a versioned prefix `/api/v{n}/...` (`/api/v1/accounts`). Only technical endpoints (`/health`) sit outside it. In the Ktor template, add routes inside `route(apiVersion(n))` in `infrastructure-api/.../ApiRoutes.kt`; in the Spring Boot template, map controllers with `@RequestMapping(API_V1)`. `RoutesVersioningTest` fails the build otherwise.
 - Additive changes (new optional fields, new endpoints) stay in the current version. A breaking change opens the next version (`/api/v2/...`) next to the previous one, which keeps working until its clients have moved. Record the new version and the retirement plan of the old one in an ADR.
-- Keep the OpenAPI description in sync with the code in the same PR. A route without its OpenAPI entry is not done.
+- The contract is **spec-first**: `infrastructure-api/src/main/resources/openapi.yaml` (OpenAPI 3.1) is the source of truth for the backend and for the frontend, which generates its types from it. Write or change the operation and its schemas there first, in the same PR as the route, then the route test, then the route.
+- `OpenApiCoverageTest` fails when the routes and `openapi.yaml` do not list the same operations (method + path).
+- Every route test checks its response against the contract with `OpenApiContract().assertResponseConforms(method, path, status, contentType, body)`: status, media type and body schema. Schemas use `additionalProperties: false` so an undocumented field fails too.
 
 ## Tests
 
-For each endpoint: the happy path, each documented error status, and the exact JSON shape (test host, Given-When-Then).
+For each endpoint: the happy path, each documented error status, and the exact JSON shape (test host, Given-When-Then), each response checked with `OpenApiContract`.

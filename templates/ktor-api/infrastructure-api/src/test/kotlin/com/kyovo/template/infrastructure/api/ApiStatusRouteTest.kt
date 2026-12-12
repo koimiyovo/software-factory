@@ -5,6 +5,7 @@ import com.kyovo.template.domain.port.primary.CheckHealthUseCase
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.contentType
 import io.ktor.server.testing.testApplication
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -22,6 +23,13 @@ class ApiStatusRouteTest {
             // Then
             assertThat(response.status).isEqualTo(HttpStatusCode.OK)
             assertThat(response.bodyAsText()).isEqualTo("""{"status":"UP"}""")
+            OpenApiContract().assertResponseConforms(
+                "GET",
+                "/api/v1/status",
+                response.status.value,
+                response.contentType().toString(),
+                response.bodyAsText(),
+            )
         }
     }
 }

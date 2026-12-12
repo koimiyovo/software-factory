@@ -14,7 +14,7 @@ This project is built with the software factory (`kotlin-factory` plugin). Its r
   - `main`: the only module that sees everything; it wires services and adapters and starts the server.
   - `architecture-tests`: Konsist checks of the layering, the DDD conventions and the coding conventions.
 - Values: no primitive (`String`, `Int`, `UUID`, `Instant`…) in entities, commands, queries or port signatures; wrap them in `@JvmInline value class` value objects that validate in `init`.
-- HTTP: business routes go under `/api/v{n}` in `infrastructure-api/.../ApiRoutes.kt` (see the rest-api-design skill); `RoutesVersioningTest` enforces it. Domain exceptions (`InvalidValueException`, `NotFoundException`, `ConflictException`) become problem+json 400/404/409 in `ProblemDetails.kt`.
+- HTTP: business routes go under `/api/v{n}` in `infrastructure-api/.../ApiRoutes.kt` (see the rest-api-design skill); `RoutesVersioningTest` enforces it. The contract is spec-first in `infrastructure-api/src/main/resources/openapi.yaml`: `OpenApiCoverageTest` compares it with the routes, and route tests check responses with `OpenApiContract`. Domain exceptions (`InvalidValueException`, `NotFoundException`, `ConflictException`) become problem+json 400/404/409 in `ProblemDetails.kt`.
 
 ## Workflow
 
