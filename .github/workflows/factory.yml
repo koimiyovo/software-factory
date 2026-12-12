@@ -1,0 +1,37 @@
+name: Factory
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: templates/ktor-api
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Verify the Ktor API template
+        run: ./mvnw -B -ntp verify
+
+      - name: Style checks of the template (ktlint, detekt)
+        run: ./mvnw -B -ntp ktlint:check detekt:check
+
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Test the git guard hook
+        run: plugins/kotlin-factory/scripts/test-guard-git.sh

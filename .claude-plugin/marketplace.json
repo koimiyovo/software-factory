@@ -1,0 +1,15 @@
+{
+  "name": "software-factory",
+  "description": "AI software factory: Claude Code plugins that frame how Kotlin apps are specified, built and reviewed.",
+  "owner": {
+    "name": "koimiyovo"
+  },
+  "allowCrossMarketplaceDependenciesOn": ["mattpocock"],
+  "plugins": [
+    {
+      "name": "kotlin-factory",
+      "source": "./plugins/kotlin-factory",
+      "description": "Kotlin coding rules, TDD and Given-When-Then tests, hexagonal architecture, REST API design, git guardrails and the ticket-to-PR agent flow."
+    }
+  ]
+}

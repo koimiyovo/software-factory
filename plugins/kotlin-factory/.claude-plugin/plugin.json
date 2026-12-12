@@ -1,0 +1,9 @@
+{
+  "name": "kotlin-factory",
+  "version": "0.1.0",
+  "description": "Kotlin coding rules, TDD and Given-When-Then tests, hexagonal architecture, REST API design, git guardrails and the ticket-to-PR agent flow.",
+  "license": "MIT",
+  "dependencies": [
+    { "name": "mattpocock-skills", "marketplace": "mattpocock" }
+  ]
+}

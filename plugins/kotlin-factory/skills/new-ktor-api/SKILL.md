@@ -1,0 +1,23 @@
+---
+name: new-ktor-api
+description: Scaffold a new Kotlin Ktor REST API from the software factory template (Maven, Java 25, hexagonal modules, Konsist, ktlint, detekt, CI, agent and review workflows). Use when the user wants to start a new API project.
+disable-model-invocation: true
+---
+
+# New Ktor API
+
+## Ask
+
+1. The project name (kebab-case, used for the folder and the Maven `artifactId`) and the base package (for example `com.kyovo.budget`).
+2. Where to create it (default: a sibling folder of the current directory).
+
+## Scaffold
+
+1. Copy `${CLAUDE_PLUGIN_ROOT}/../../templates/ktor-api` if it exists; otherwise clone the factory with `git clone --depth 1 https://github.com/koimiyovo/software-factory /tmp/software-factory` and copy `templates/ktor-api`. Include the hidden files (`.github`, `.claude`, `.githooks`, `.mvn`, `.editorconfig`, `.gitignore`).
+2. Replace the `com.kyovo.template` groupId and package everywhere (pom files, Kotlin `package` and `import` lines, the shade `mainClass`, the Konsist layer names) with the chosen package, and move the source folders to match. Replace `ktor-api` as the parent `artifactId` with the project name.
+3. `git init -b main`, then run `./mvnw verify`: it must pass, and it installs the pre-commit hook (`core.hooksPath=.githooks`).
+4. Commit, and tell the user to create the GitHub repository and push.
+
+## Then, on the GitHub repository
+
+Hand over to the onboard-repo skill for the labels, secrets and board steps.
