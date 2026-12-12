@@ -14,7 +14,7 @@ This project is built with the software factory (`kotlin-factory` plugin). Its r
   - `main`: the only module that sees everything: `@SpringBootApplication`, `application.yml`, and `configuration/` classes declaring services and adapters as `@Bean`s.
   - `architecture-tests`: Konsist checks of the layering, the DDD conventions and the coding conventions.
 - Values: no primitive (`String`, `Int`, `UUID`, `Instant`…) in entities, commands, queries or port signatures; wrap them in `@JvmInline value class` value objects that validate in `init`.
-- HTTP: business controllers are mapped under `/api/v{n}` (`@RequestMapping(API_V1)`, see `infrastructure-api/.../ApiPaths.kt` and the rest-api-design skill); `RoutesVersioningTest` enforces it. Errors are Problem Details: domain exceptions (`InvalidValueException`, `NotFoundException`, `ConflictException`) become 400/404/409 in `DomainExceptionHandler`.
+- HTTP: business controllers are mapped under `/api/v{n}` (`@RequestMapping(API_V1)`, see `infrastructure-api/.../ApiPaths.kt` and the rest-api-design skill); `RoutesVersioningTest` enforces it. The contract is spec-first in `infrastructure-api/src/main/resources/openapi.yaml`: `OpenApiCoverageTest` compares it with the routes, and route tests check responses with `OpenApiContract`. Errors are Problem Details: domain exceptions (`InvalidValueException`, `NotFoundException`, `ConflictException`) become 400/404/409 in `DomainExceptionHandler`.
 - Controller tests in `infrastructure-api` start a test context (`ApiTestApplication`) with fake use cases; `main` tests the real wiring.
 
 ## Workflow

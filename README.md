@@ -76,7 +76,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | DDD hexagonal modules: `XxxUseCase` → `XxxService`, adapters in `infrastructure-*` modules, value objects instead of primitives, framework-free domain and application | `hexagonal-architecture`, `domain-driven-design` skills | Maven module graph, Konsist tests |
 | TDD (red, green, refactor), Given-When-Then | `tdd`, `given-when-then` skills | review |
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |
-| REST conventions, Problem Details errors | `rest-api-design` skill | tests, review |
+| REST conventions, Problem Details errors, spec-first `openapi.yaml` contract | `rest-api-design` skill | `OpenApiCoverageTest`, `OpenApiContract` in route tests, review |
 | Dependency hygiene | `dependency-hygiene` skill | Dependabot, weekly OWASP dependency-check |
 | Commit messages start with `[<branch>]` | `commit-message-prefix` rule | `prepare-commit-msg` (adds it) and `commit-msg` (checks it) hooks, CI on every PR commit |
 | Trunk-based, no commit or push on `main`, no force push, no skipped checks or hooks | `branch-per-change` skill, rules | `PreToolUse` git guard hook |

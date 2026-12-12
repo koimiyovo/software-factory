@@ -20,6 +20,14 @@ class ApiEndpointsTest(@Autowired private val mockMvc: MockMvc) {
             status { isOk() }
             jsonPath("$.status") { value("UP") }
         }
+        val response = result.andReturn().response
+        OpenApiContract().assertResponseConforms(
+            "GET",
+            "/api/v1/status",
+            response.status,
+            checkNotNull(response.contentType),
+            response.contentAsString,
+        )
     }
 
     @Test

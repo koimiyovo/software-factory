@@ -1,0 +1,68 @@
+openapi: 3.1.0
+info:
+  title: Template API
+  version: 0.1.0
+  description: >-
+    Source of truth of the HTTP contract (spec-first). Change it in the same pull request as the routes:
+    OpenApiCoverageTest fails when a route and this file disagree, and every route test checks its response
+    against it. The frontend generates its types from this file.
+paths:
+  /health:
+    get:
+      operationId: checkHealth
+      summary: Liveness probe of the process.
+      responses:
+        '200':
+          description: The service is up.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: The service is down.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /api/v1/status:
+    get:
+      operationId: getStatus
+      summary: Status of the service, under the versioned API.
+      responses:
+        '200':
+          description: The service is up.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: The service is down.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [UP, DOWN]
+    ProblemDetails:
+      description: RFC 9457 problem details, returned with the application/problem+json media type for 400, 404, 409 and 500.
+      type: object
+      required: [type, title, status, detail, instance]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string

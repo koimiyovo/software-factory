@@ -36,5 +36,13 @@ class HealthEndpointTest(@Autowired private val mockMvc: MockMvc) {
             status { isServiceUnavailable() }
             jsonPath("$.status") { value("DOWN") }
         }
+        val response = result.andReturn().response
+        OpenApiContract().assertResponseConforms(
+            "GET",
+            "/health",
+            response.status,
+            checkNotNull(response.contentType),
+            response.contentAsString,
+        )
     }
 }
