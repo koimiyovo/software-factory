@@ -35,4 +35,4 @@ Go through every line. If one fails, fix it before opening the PR; if it cannot 
 ## Pull request
 
 - [ ] Branch named after the ticket (`feature/42-...` or `fix/42-...`), up to date with `main`.
-- [ ] PR body: what changed and why, how it was tested, `Closes #<issue>`, and any deviation from this checklist.
+- [ ] PR body: what changed and why, the Acceptance criteria → tests table, how it was tested, `Closes #<issue>`, and any deviation from this checklist.
