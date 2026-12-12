@@ -20,16 +20,16 @@ for template in ktor-api spring-boot-api; do
     git -C "$repo" config user.email test@example.com
     git -C "$repo" config user.name test
     git -C "$repo" config core.hooksPath "$root/templates/$template/.githooks"
-    git -C "$repo" switch -q -c feat/42-create-ticket
+    git -C "$repo" switch -q -c feature/42-create-ticket
 
     git -C "$repo" commit -q --allow-empty -m "Add the ticket"
-    expect "$template: prefixes a plain message" "[feat/42-create-ticket] Add the ticket" "$(git -C "$repo" log -1 --format=%s)"
+    expect "$template: prefixes a plain message" "[feature/42-create-ticket] Add the ticket" "$(git -C "$repo" log -1 --format=%s)"
 
-    git -C "$repo" commit -q --allow-empty -m "[feat/42-create-ticket] Keep the prefix"
-    expect "$template: keeps an existing prefix" "[feat/42-create-ticket] Keep the prefix" "$(git -C "$repo" log -1 --format=%s)"
+    git -C "$repo" commit -q --allow-empty -m "[feature/42-create-ticket] Keep the prefix"
+    expect "$template: keeps an existing prefix" "[feature/42-create-ticket] Keep the prefix" "$(git -C "$repo" log -1 --format=%s)"
 
     git -C "$repo" commit -q --allow-empty -m "Title" -m "Body"
-    expect "$template: prefixes only the subject" "[feat/42-create-ticket] Title" "$(git -C "$repo" log -1 --format=%s)"
+    expect "$template: prefixes only the subject" "[feature/42-create-ticket] Title" "$(git -C "$repo" log -1 --format=%s)"
 
     message="$(mktemp)"
     printf 'no prefix\n' > "$message"

@@ -1,6 +1,6 @@
 ---
 name: branch-per-change
-description: Start every bug fix and every new feature on a new short-lived git branch, never on main (trunk-based development). Use before writing any code or test for a bug or a feature in a project built with the software factory.
+description: Start every change (bug fix, feature, maintenance, refactor, docs) on a new short-lived git branch with the right prefix, never on main (trunk-based development). Use before writing any code, test or config change in a project built with the software factory.
 ---
 
 # One short-lived branch per bug or feature
@@ -22,8 +22,11 @@ The project works trunk-based (see the `trunk-based-development` rule): `main` i
 `<type>/<short-kebab-description>`:
 
 - `fix/` for a bug, e.g. `fix/search-field-drops-characters`
-- `feat/` for a new feature, e.g. `feat/recurring-transaction-end-date`
-- From a ticket, prefix the issue number: `feat/42-recurring-transaction-end-date`
+- `feature/` for a new feature, e.g. `feature/recurring-transaction-end-date`
+- `chore/` for maintenance that changes no behaviour: dependency upgrades, build, CI, tooling, e.g. `chore/upgrade-ktor-3-7`
+- `refactor/` for a restructuring that keeps the behaviour, e.g. `refactor/extract-task-repository`
+- `docs/` for documentation only, e.g. `docs/adr-persistence-choice`
+- From a ticket, prefix the issue number: `feature/42-recurring-transaction-end-date`
 
 Describe the behaviour, not the file or the class touched.
 
@@ -33,4 +36,4 @@ Describe the behaviour, not the file or the class touched.
 - Already on a branch made for the same bug or feature: keep working on it, don't create another.
 - On `main` with the work already started: create the branch now (`git switch -c <name>`), the changes follow you; then say so.
 - A half-finished feature must stay unreachable from the UI until it is complete, so that each merge leaves `main` shippable.
-- Refactors, dependency updates and rule or skill changes are not covered: ask if unsure.
+- Dependabot opens its own `dependabot/...` branches: leave their names as they are.

@@ -16,7 +16,7 @@ expect() {
     fi
 }
 
-expect 2 "git push --force origin feat/x"
+expect 2 "git push --force origin feature/x"
 expect 2 "git push origin main"
 expect 2 "git reset --hard HEAD~1"
 expect 2 "git clean -fd"
@@ -24,9 +24,9 @@ expect 2 "git branch -D old"
 expect 2 "git checkout -- ."
 expect 2 "git commit -m x"
 expect 2 "./mvnw verify -DskipTests"
-expect 0 "git push -u origin feat/x"
+expect 0 "git push -u origin feature/x"
 expect 0 "git branch -d old"
-expect 0 "git checkout feat/x"
+expect 0 "git checkout feature/x"
 expect 0 "./mvnw verify"
 expect 0 "ls -la"
 
