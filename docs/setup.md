@@ -16,7 +16,7 @@
    - "Pull request linked to issue": set Status to Review (the agent's PR body says `Closes #N`, so its issue moves to Review when the PR opens).
    - "Pull request merged" and "Item closed": set Status to Done.
 
-Moving a card to **Agent** is a visual marker only: GitHub Actions cannot react to board moves. The trigger is the `ready-for-agent` label.
+Moving a card to **Agent** is a visual marker only: GitHub Actions cannot react to board moves. The trigger is the `agent:implement` label, which only you add. `ready-for-agent`, which the spec and ticket skills set on their own, only marks a ticket as ready and starts nothing.
 
 ## 3. Per repository
 

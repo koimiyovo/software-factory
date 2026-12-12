@@ -53,7 +53,7 @@ Claude Code keeps the downloaded plugin files in its plugin cache under `~/.clau
 grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog)
                                               │ human moves to Ready
                                               ▼
-                                  label "ready-for-agent"
+                    human adds the label "agent:implement"
                                               │ Agent workflow (Claude Code Action)
                                               ▼
                      branch ─► TDD ─► ./mvnw verify ─► pull request
