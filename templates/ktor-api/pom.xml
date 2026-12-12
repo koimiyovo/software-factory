@@ -34,6 +34,9 @@
         <detekt.version>1.23.8</detekt.version>
         <dependency-check.version>13.0.0</dependency-check.version>
         <git-build-hook.version>3.6.0</git-build-hook.version>
+        <dependency-plugin.version>3.11.0</dependency-plugin.version>
+        <ktlint-cli.version>1.8.0</ktlint-cli.version>
+        <detekt-cli.version>${detekt.version}</detekt-cli.version>
     </properties>
 
     <dependencyManagement>
@@ -166,6 +169,39 @@
                         <version>${kotlin.version}</version>
                     </dependency>
                 </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>${dependency-plugin.version}</version>
+                <inherited>false</inherited>
+                <executions>
+                    <execution>
+                        <id>lint-tools</id>
+                        <phase>none</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lint-tools</outputDirectory>
+                            <stripVersion>true</stripVersion>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>com.pinterest.ktlint</groupId>
+                                    <artifactId>ktlint-cli</artifactId>
+                                    <version>${ktlint-cli.version}</version>
+                                    <classifier>all</classifier>
+                                </artifactItem>
+                                <artifactItem>
+                                    <groupId>io.gitlab.arturbosch.detekt</groupId>
+                                    <artifactId>detekt-cli</artifactId>
+                                    <version>${detekt-cli.version}</version>
+                                    <classifier>all</classifier>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>com.github.gantsign.maven</groupId>

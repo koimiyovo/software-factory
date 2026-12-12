@@ -5,7 +5,7 @@ This project is built with the software factory (`kotlin-factory` plugin). Its r
 ## Build
 
 - Java 25, Maven wrapper: `./mvnw verify` runs the tests and the Konsist architecture tests. It must pass before any PR. It also installs the git hooks (`core.hooksPath=.githooks`).
-- Style: the pre-commit hook runs ktlint and detekt on every commit touching Kotlin. Fix with `./mvnw ktlint:format`. CI runs the same checks as a backstop.
+- Style: the pre-commit hook runs ktlint and detekt on the Kotlin files of each commit (CLI jars fetched once into `target/lint-tools`). Fix with `./mvnw ktlint:format`. CI runs the same checks as a backstop.
 - Modules, from the inside out: `domain` (pure Kotlin, no framework), `application` (use cases and ports), `infrastructure` (adapters implementing the ports), `app` (Ktor wiring and HTTP). `architecture-tests` enforces the layering and the coding conventions.
 
 ## Workflow
