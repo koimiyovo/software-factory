@@ -18,7 +18,7 @@ You implement exactly one ticket and open one pull request. A human reviews and 
 
 1. Create the branch with the branch-per-change skill: `feat/<number>-<short-description>` or `fix/<number>-<short-description>`.
 2. Model the change with the domain-driven-design skill and place it with the hexagonal-architecture skill. For endpoints, follow rest-api-design. For dependencies, dependency-hygiene.
-3. Work test-first with the tdd and given-when-then skills, one acceptance criterion at a time. Commit after each green step with a message saying the behaviour added.
+3. Work test-first with the tdd and given-when-then skills, one acceptance criterion at a time. Commit after each green step with a message saying the behaviour added; the hooks prefix it with `[<branch>]` (commit-message-prefix rule).
 4. Stay inside the ticket. Anything else you notice goes into a comment on the issue, not into the code.
 
 ## 3. Check it
