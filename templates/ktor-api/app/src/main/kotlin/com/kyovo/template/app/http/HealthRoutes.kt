@@ -7,8 +7,8 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 
-fun Route.healthRoutes(checkHealth: CheckHealth) {
-    get("/health") {
+fun Route.healthRoutes(checkHealth: CheckHealth, path: String) {
+    get(path) {
         val status = checkHealth.execute()
         call.respond(httpStatusOf(status), HealthResponse(status.name))
     }

@@ -7,7 +7,8 @@ Kotlin + Ktor REST API, Maven, Java 25, hexagonal architecture.
 ./mvnw ktlint:check detekt:check   # style, also run by the pre-commit hook
 ./mvnw ktlint:format               # fix formatting
 ./mvnw -pl app -am package -DskipTests && java -jar app/target/app-0.1.0-SNAPSHOT.jar
-curl localhost:8080/health
+curl localhost:8080/health          # technical endpoint
+curl localhost:8080/api/v1/status   # business endpoints live under /api/v{n}
 ```
 
 See `CLAUDE.md` for the agent workflow and `docs/adr/` for architecture decisions.

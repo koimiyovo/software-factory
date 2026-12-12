@@ -8,6 +8,8 @@ This project is built with the software factory (`kotlin-factory` plugin). Its r
 - Style: the pre-commit hook runs ktlint and detekt on the Kotlin files of each commit (CLI jars fetched once into `target/lint-tools`). Fix with `./mvnw ktlint:format`. CI runs the same checks as a backstop.
 - Modules, from the inside out: `domain` (pure Kotlin, no framework), `application` (use cases and ports), `infrastructure` (adapters implementing the ports), `app` (Ktor wiring and HTTP). `architecture-tests` enforces the layering and the coding conventions.
 
+- HTTP: business routes go under `/api/v{n}` in `app/.../http/ApiRoutes.kt` (see the rest-api-design skill); `RoutesVersioningTest` enforces it.
+
 ## Workflow
 
 1. Specify with `/mattpocock-skills:grill-me`, then `/mattpocock-skills:to-spec`.

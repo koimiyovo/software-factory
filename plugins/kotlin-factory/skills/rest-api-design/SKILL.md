@@ -7,7 +7,7 @@ description: Design or change REST endpoints consistently (resource naming, HTTP
 
 ## Resources and methods
 
-- Plural nouns, kebab-case, no verbs: `/accounts`, `/accounts/{accountId}/transactions`.
+- Plural nouns, kebab-case, no verbs: `/api/v1/accounts`, `/api/v1/accounts/{accountId}/transactions`.
 - `GET` reads (safe, no side effect), `POST` creates (or triggers an action on a sub-resource: `/orders/{id}/cancellation`), `PUT` replaces, `PATCH` partially updates, `DELETE` removes.
 - JSON field names in camelCase. Dates and times in ISO 8601, UTC, with offset. Money as a string decimal plus currency code, never a float.
 
@@ -37,7 +37,8 @@ Every error body is `application/problem+json` with `type`, `title`, `status`, `
 
 ## Versioning and contract
 
-- Version in the path when a breaking change is unavoidable: `/v2/...`. Additive changes (new optional fields, new endpoints) are not breaking.
+- Every business endpoint lives under a versioned prefix `/api/v{n}/...` (`/api/v1/accounts`). Only technical endpoints (`/health`) sit outside it. In the Ktor template, add routes inside `route(apiVersion(n))` in `ApiRoutes.kt`; `RoutesVersioningTest` fails the build otherwise.
+- Additive changes (new optional fields, new endpoints) stay in the current version. A breaking change opens the next version (`/api/v2/...`) next to the previous one, which keeps working until its clients have moved. Record the new version and the retirement plan of the old one in an ADR.
 - Keep the OpenAPI description in sync with the code in the same PR. A route without its OpenAPI entry is not done.
 
 ## Tests
