@@ -2,8 +2,8 @@
 
 ## 1. On your Mac
 
-1. Install the plugins (see the README).
-2. Start a new Claude Code session in any project and check that `/kotlin-factory:` and `/mattpocock-skills:` skills are listed.
+1. Nothing to install globally: the plugins are enabled per project (see the README).
+2. In a factory project, start Claude Code, accept the plugin install prompt, and check that `/kotlin-factory:` and `/mattpocock-skills:` skills are listed.
 
 ## 2. The Factory board
 

@@ -1,6 +1,6 @@
 # software-factory
 
-An AI software factory for Kotlin applications, built on Claude Code. It speeds up starting a new app or a new feature, and frames the work with written specs, small tickets, test-first code, automated checks and human-merged pull requests.
+An AI software factory for Kotlin applications, built on Claude Code. It speeds up starting a new app or a new feature, and frames the work with written specs, small tickets, TDD, automated checks and human-merged pull requests.
 
 ## What is in this repository
 
@@ -12,19 +12,30 @@ An AI software factory for Kotlin applications, built on Claude Code. It speeds 
 | `docs/setup.md` | One-time setup steps |
 | `docs/workflow.md` | How a need becomes merged code |
 
-## Install
+## Install (per project, never global)
+
+The plugins are enabled per project, not for every Claude Code session on the machine.
+
+- **Projects created from the template** already declare the marketplaces and plugins in `.claude/settings.json`. Open the project in Claude Code and accept the prompt to install them. Nothing else to do.
+- **An existing project**: run these commands from the project's root. They write to the project's `.claude/settings.json`, which you commit:
 
 ```bash
-claude plugin marketplace add mattpocock/skills
-claude plugin marketplace add koimiyovo/software-factory
-claude plugin install kotlin-factory@software-factory
+claude plugin marketplace add mattpocock/skills --scope project
+claude plugin marketplace add koimiyovo/software-factory --scope project
+claude plugin install kotlin-factory@software-factory --scope project
 ```
 
-Or in a Claude Code session:
+Use `--scope local` instead to enable them in that project for you only, without committing anything (written to `.claude/settings.local.json`).
 
+- **Starting a new project** (before any project exists): load the plugin for one session only, then scaffold:
+
+```bash
+git clone https://github.com/koimiyovo/software-factory ~/software-factory
+claude --plugin-dir ~/software-factory/plugins/kotlin-factory
+# then, in the session: /kotlin-factory:new-ktor-api
 ```
-/plugin install kotlin-factory --marketplace koimiyovo/software-factory
-```
+
+Claude Code keeps the downloaded plugin files in its plugin cache under `~/.claude/plugins`, but they are only loaded in the projects that enable them.
 
 `kotlin-factory` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it.
 
@@ -50,7 +61,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Formatting (ktlint `intellij_idea` style) and static analysis | `.editorconfig`, detekt config | pre-commit hook, CI backstop |
 | Block bodies, no default parameters, no comments, no `!!` | rules loaded at session start | Konsist tests, detekt |
 | Hexagonal layering, framework-free domain | `hexagonal-architecture` skill | Konsist tests |
-| Test-first, Given-When-Then | `tdd`, `given-when-then` skills | review |
+| TDD (red, green, refactor), Given-When-Then | `tdd`, `given-when-then` skills | review |
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |
 | REST conventions, Problem Details errors | `rest-api-design` skill | tests, review |
 | Dependency hygiene | `dependency-hygiene` skill | Dependabot, weekly OWASP dependency-check |
