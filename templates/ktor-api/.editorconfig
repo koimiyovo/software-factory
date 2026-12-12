@@ -10,10 +10,4 @@ indent_size = 4
 [*.{kt,kts}]
 ktlint_code_style = intellij_idea
 max_line_length = 140
-ktlint_function_signature_body_expression_wrapping = default
-ktlint_standard_class-signature = disabled
-ktlint_standard_function-signature = disabled
-ktlint_standard_function-start-of-body-spacing = disabled
-ktlint_standard_indent = disabled
-ktlint_standard_curly-spacing = disabled
 ktlint_standard_function-expression-body = disabled

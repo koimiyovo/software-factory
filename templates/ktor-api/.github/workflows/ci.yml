@@ -19,5 +19,8 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Build, test, ktlint, detekt and Konsist
+      - name: Build, test and Konsist
         run: ./mvnw -B -ntp verify
+
+      - name: Style backstop (same checks as the pre-commit hook)
+        run: ./mvnw -B -ntp ktlint:check detekt:check

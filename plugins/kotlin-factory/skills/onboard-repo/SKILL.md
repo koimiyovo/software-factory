@@ -9,7 +9,7 @@ disable-model-invocation: true
 ## Done by you
 
 1. Run `/mattpocock-skills:setup-matt-pocock-skills` and choose **GitHub** as the tracker and the default triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`).
-2. If the repository was not created from the Ktor template, copy from the template (see new-ktor-api for where to find it): `.github/workflows/agent.yml`, `.github/workflows/review.yml`, `.github/workflows/claude.yml`, `.github/dependabot.yml` and `.claude/settings.json`. Add a CI workflow matching the project's build if it has none, and the Konsist `architecture-tests` if it is a Kotlin project.
+2. If the repository was not created from the Ktor template, copy from the template (see new-ktor-api for where to find it): `.github/workflows/agent.yml`, `.github/workflows/review.yml`, `.github/workflows/claude.yml`, `.github/dependabot.yml`, `.claude/settings.json`, the `.githooks/pre-commit` hook with the `git-hooks` profile of the template's parent `pom.xml` (or `git config core.hooksPath .githooks`), and the template's `.editorconfig`. Add a CI workflow matching the project's build if it has none, and the Konsist `architecture-tests` if it is a Kotlin project.
 3. Commit these on a branch and open a pull request.
 
 ## Done by the user (tell them, with these exact steps)

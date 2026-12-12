@@ -11,8 +11,7 @@ Every test has three visibly separate blocks, in this order, each marked with a 
 
 ```kotlin
 @Test
-fun `given a negative amount when validating the form then it is rejected`()
-{
+fun `given a negative amount when validating the form then it is rejected`() {
     // Given
     val form = TransactionForm(amount = "-5")
 
@@ -38,6 +37,6 @@ fun `given a negative amount when validating the form then it is rejected`()
 - Share constants through private properties; build per-test data in `Given`. Keep tests independent: no order, no shared mutable state.
 - Prefer fakes over mocks. Assert on results and state, not on interactions, unless the interaction is the behaviour.
 - Assert with AssertJ (`assertThat`). Coroutines: `runTest`.
-- Brace style: opening brace on its own line.
+- Formatting follows ktlint (`intellij_idea` style); run `./mvnw ktlint:format` rather than formatting by hand.
 - Don't assert on the implementation (private details, call order). Assert on what a caller can observe.
 - A test fails for one reason only, and its name says which.

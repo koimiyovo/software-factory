@@ -5,11 +5,9 @@ import com.lemonappdev.konsist.api.architecture.KoArchitectureCreator.assertArch
 import com.lemonappdev.konsist.api.architecture.Layer
 import org.junit.jupiter.api.Test
 
-class LayeringTest
-{
+class LayeringTest {
     @Test
-    fun `when inspecting the production code then each layer depends only on the layers inside it`()
-    {
+    fun `when inspecting the production code then each layer depends only on the layers inside it`() {
         // Given
         val domain = Layer("Domain", "com.kyovo.template.domain..")
         val application = Layer("Application", "com.kyovo.template.application..")
@@ -29,8 +27,7 @@ class LayeringTest
     }
 
     @Test
-    fun `when inspecting the domain then it imports no framework`()
-    {
+    fun `when inspecting the domain then it imports no framework`() {
         // When
         val domainFiles = Konsist.scopeFromProduction().files.filter { it.packagee?.name?.startsWith("com.kyovo.template.domain") == true }
 

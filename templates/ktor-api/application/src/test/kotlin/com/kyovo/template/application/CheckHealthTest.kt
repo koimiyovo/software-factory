@@ -5,11 +5,9 @@ import com.kyovo.template.domain.HealthStatus
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
-class CheckHealthTest
-{
+class CheckHealthTest {
     @Test
-    fun `given a probe reporting down when checking health then the status is down`()
-    {
+    fun `given a probe reporting down when checking health then the status is down`() {
         // Given
         val checkHealth = CheckHealth(HealthProbe { HealthStatus.DOWN })
 

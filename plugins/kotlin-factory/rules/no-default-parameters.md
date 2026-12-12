@@ -6,16 +6,14 @@ Never give a parameter a default value, in functions, methods or class construct
 // Yes
 class Wallet(val name: String, val currency: String)
 
-fun format(amount: Int, currency: String): String
-{
+fun format(amount: Int, currency: String): String {
     return "$amount $currency"
 }
 
 // No
 class Wallet(val name: String, val currency: String = "EUR")
 
-fun format(amount: Int, currency: String = "EUR"): String
-{
+fun format(amount: Int, currency: String = "EUR"): String {
     return "$amount $currency"
 }
 ```

@@ -8,7 +8,7 @@ An AI software factory for Kotlin applications, built on Claude Code. It speeds 
 |---|---|
 | `.claude-plugin/marketplace.json` | The `software-factory` Claude Code plugin marketplace |
 | `plugins/kotlin-factory/` | The `kotlin-factory` plugin: coding rules, skills and git guardrails |
-| `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, hexagonal modules, Konsist, ktlint, detekt, CI, agent and review workflows |
+| `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, hexagonal modules, Konsist, ktlint and detekt in a pre-commit hook, CI, agent and review workflows |
 | `docs/setup.md` | One-time setup steps |
 | `docs/workflow.md` | How a need becomes merged code |
 
@@ -47,13 +47,14 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 
 | Practice | Asked by | Enforced by |
 |---|---|---|
+| Formatting (ktlint `intellij_idea` style) and static analysis | `.editorconfig`, detekt config | pre-commit hook, CI backstop |
 | Block bodies, no default parameters, no comments, no `!!` | rules loaded at session start | Konsist tests, detekt |
 | Hexagonal layering, framework-free domain | `hexagonal-architecture` skill | Konsist tests |
 | Test-first, Given-When-Then | `tdd`, `given-when-then` skills | review |
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |
 | REST conventions, Problem Details errors | `rest-api-design` skill | tests, review |
 | Dependency hygiene | `dependency-hygiene` skill | Dependabot, weekly OWASP dependency-check |
-| Trunk-based, no commit or push on `main`, no force push, no skipped checks | `branch-per-change` skill, rules | `PreToolUse` git guard hook |
+| Trunk-based, no commit or push on `main`, no force push, no skipped checks or hooks | `branch-per-change` skill, rules | `PreToolUse` git guard hook |
 | Definition of done | `definition-of-done` skill | agent and review checklists |
 
 ## Skills

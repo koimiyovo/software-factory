@@ -10,11 +10,9 @@ import io.ktor.server.testing.testApplication
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
-class HealthRouteTest
-{
+class HealthRouteTest {
     @Test
-    fun `given a healthy service when calling health then it answers ok with status up`()
-    {
+    fun `given a healthy service when calling health then it answers ok with status up`() {
         testApplication {
             // Given
             application { configure(dependenciesReporting(HealthStatus.UP)) }
@@ -29,8 +27,7 @@ class HealthRouteTest
     }
 
     @Test
-    fun `given an unhealthy service when calling health then it answers service unavailable`()
-    {
+    fun `given an unhealthy service when calling health then it answers service unavailable`() {
         testApplication {
             // Given
             application { configure(dependenciesReporting(HealthStatus.DOWN)) }
@@ -44,8 +41,7 @@ class HealthRouteTest
     }
 
     @Test
-    fun `when calling an unknown route then it answers a problem details document`()
-    {
+    fun `when calling an unknown route then it answers a problem details document`() {
         testApplication {
             // Given
             application { configure(dependenciesReporting(HealthStatus.UP)) }
@@ -59,8 +55,7 @@ class HealthRouteTest
         }
     }
 
-    private fun dependenciesReporting(status: HealthStatus): Dependencies
-    {
+    private fun dependenciesReporting(status: HealthStatus): Dependencies {
         return Dependencies(CheckHealth(HealthProbe { status }))
     }
 }

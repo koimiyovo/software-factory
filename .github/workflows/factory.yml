@@ -25,6 +25,9 @@ jobs:
       - name: Verify the Ktor API template
         run: ./mvnw -B -ntp verify
 
+      - name: Style checks of the template (ktlint, detekt)
+        run: ./mvnw -B -ntp ktlint:check detekt:check
+
   guard:
     runs-on: ubuntu-latest
     steps:

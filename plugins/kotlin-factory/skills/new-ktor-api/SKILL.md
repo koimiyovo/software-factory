@@ -13,10 +13,10 @@ disable-model-invocation: true
 
 ## Scaffold
 
-1. Copy `${CLAUDE_PLUGIN_ROOT}/../../templates/ktor-api` if it exists; otherwise clone the factory with `git clone --depth 1 https://github.com/koimiyovo/software-factory /tmp/software-factory` and copy `templates/ktor-api`. Include the hidden files (`.github`, `.claude`, `.mvn`, `.editorconfig`, `.gitignore`).
+1. Copy `${CLAUDE_PLUGIN_ROOT}/../../templates/ktor-api` if it exists; otherwise clone the factory with `git clone --depth 1 https://github.com/koimiyovo/software-factory /tmp/software-factory` and copy `templates/ktor-api`. Include the hidden files (`.github`, `.claude`, `.githooks`, `.mvn`, `.editorconfig`, `.gitignore`).
 2. Replace the `com.kyovo.template` groupId and package everywhere (pom files, Kotlin `package` and `import` lines, the shade `mainClass`, the Konsist layer names) with the chosen package, and move the source folders to match. Replace `ktor-api` as the parent `artifactId` with the project name.
-3. Run `./mvnw verify`. It must pass before going further.
-4. `git init -b main`, commit, and tell the user to create the GitHub repository and push.
+3. `git init -b main`, then run `./mvnw verify`: it must pass, and it installs the pre-commit hook (`core.hooksPath=.githooks`).
+4. Commit, and tell the user to create the GitHub repository and push.
 
 ## Then, on the GitHub repository
 

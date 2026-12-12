@@ -4,8 +4,7 @@ Write code that reads without comments. Make the names, the function boundaries 
 
 ```kotlin
 // Yes
-fun isAmountOf(total: BigDecimal, fractionDigits: Int): Boolean
-{
+fun isAmountOf(total: BigDecimal, fractionDigits: Int): Boolean {
     val isPositive = total.signum() > 0
     val fitsTheCurrency = total.stripTrailingZeros().scale() <= fractionDigits
     return isPositive && fitsTheCurrency
@@ -13,8 +12,7 @@ fun isAmountOf(total: BigDecimal, fractionDigits: Int): Boolean
 
 // No
 // A total is valid when positive and when it has no more decimals than the currency
-fun check(t: BigDecimal, d: Int): Boolean
-{
+fun check(t: BigDecimal, d: Int): Boolean {
     return t.signum() > 0 && t.stripTrailingZeros().scale() <= d // no extra decimals
 }
 ```

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+staged_kotlin="$(git diff --cached --name-only --diff-filter=ACMR -- '*.kt' '*.kts' || true)"
+if [[ -z "$staged_kotlin" ]]; then
+    exit 0
+fi
+
+echo "pre-commit: ktlint and detekt"
+if ! ./mvnw -q -B -ntp ktlint:check detekt:check; then
+    echo
+    echo "pre-commit: style check failed. Run ./mvnw ktlint:format, fix the detekt findings, then commit again."
+    exit 1
+fi

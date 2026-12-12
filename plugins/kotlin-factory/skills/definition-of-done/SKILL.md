@@ -15,7 +15,7 @@ Go through every line. If one fails, fix it before opening the PR; if it cannot 
 
 ## Quality gates
 
-- [ ] `./mvnw verify` passes locally: tests, ktlint, detekt, Konsist.
+- [ ] `./mvnw verify` passes (tests and Konsist) and every commit went through the pre-commit hook (ktlint, detekt). Never `--no-verify`.
 - [ ] Tests were written first (tdd skill) and follow given-when-then.
 - [ ] No rule weakened: no test, lint rule or architecture check disabled, skipped or deleted to get green.
 

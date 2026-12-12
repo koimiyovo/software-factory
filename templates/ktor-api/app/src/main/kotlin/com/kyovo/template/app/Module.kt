@@ -8,8 +8,7 @@ import io.ktor.server.application.install
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.routing.routing
 
-fun Application.configure(dependencies: Dependencies)
-{
+fun Application.configure(dependencies: Dependencies) {
     install(ContentNegotiation) {
         json()
     }

@@ -22,7 +22,7 @@ You implement exactly one ticket and open one pull request. A human reviews and 
 
 ## 3. Check it
 
-1. Run `./mvnw verify` until it passes. Never skip, disable or delete a test, a lint rule or an architecture check to get green. If you cannot make it pass, open the PR as a draft and explain what fails.
+1. Run `./mvnw verify` until it passes. Commits run ktlint and detekt in the pre-commit hook: if a commit is refused, run `./mvnw ktlint:format`, fix the detekt findings and commit again. Never skip, disable or delete a test, a lint rule or an architecture check to get green. If you cannot make it pass, open the PR as a draft and explain what fails.
 2. Go through the definition-of-done skill line by line.
 
 ## 4. Hand over

@@ -33,6 +33,7 @@
         <ktlint-plugin.version>3.7.1</ktlint-plugin.version>
         <detekt.version>1.23.8</detekt.version>
         <dependency-check.version>13.0.0</dependency-check.version>
+        <git-build-hook.version>3.6.0</git-build-hook.version>
     </properties>
 
     <dependencyManagement>
@@ -170,15 +171,6 @@
                 <groupId>com.github.gantsign.maven</groupId>
                 <artifactId>ktlint-maven-plugin</artifactId>
                 <version>${ktlint-plugin.version}</version>
-                <executions>
-                    <execution>
-                        <id>ktlint-check</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
             <plugin>
                 <groupId>com.github.ozsie</groupId>
@@ -188,16 +180,39 @@
                     <config>${maven.multiModuleProjectDirectory}/config/detekt.yml</config>
                     <buildUponDefaultConfig>true</buildUponDefaultConfig>
                 </configuration>
-                <executions>
-                    <execution>
-                        <id>detekt-check</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>git-hooks</id>
+            <activation>
+                <file>
+                    <exists>${basedir}/.git</exists>
+                </file>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.rudikershaw.gitbuildhook</groupId>
+                        <artifactId>git-build-hook-maven-plugin</artifactId>
+                        <version>${git-build-hook.version}</version>
+                        <inherited>false</inherited>
+                        <configuration>
+                            <gitConfig>
+                                <core.hooksPath>.githooks</core.hooksPath>
+                            </gitConfig>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>configure</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
