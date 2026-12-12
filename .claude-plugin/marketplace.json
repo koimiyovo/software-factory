@@ -17,6 +17,11 @@
       "name": "kotlin-factory",
       "source": "./plugins/kotlin-factory",
       "description": "Kotlin stack: conventions, DDD in hexagonal modules (Konsist), REST API design, Ktor and Spring Boot templates. Depends on factory-core."
+    },
+    {
+      "name": "angular-factory",
+      "source": "./plugins/angular-factory",
+      "description": "Angular stack: frontend module on the latest stable Angular, light hexagonal features checked by ESLint, Knip, Vitest and Testing Library, OpenAPI types, npm audit. Depends on factory-core."
     }
   ]
 }

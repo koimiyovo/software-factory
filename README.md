@@ -9,6 +9,7 @@ An AI software factory for Kotlin applications (and their frontends), built on C
 | `.claude-plugin/marketplace.json` | The `software-factory` Claude Code plugin marketplace |
 | `plugins/factory-core/` | The `factory-core` plugin, independent of the stack: ticket-to-PR agent flow, TDD, Given-When-Then, clean code, definition of done, shared coding rules, commit prefix and git guardrails |
 | `plugins/kotlin-factory/` | The `kotlin-factory` plugin (depends on `factory-core`): Kotlin conventions, hexagonal DDD checked by Konsist, REST API design, the backend templates |
+| `plugins/angular-factory/` | The `angular-factory` plugin (depends on `factory-core`): an Angular frontend module added to an API project, on the latest stable Angular, with light hexagonal features checked by ESLint |
 | `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, Domain-Driven Design in hexagonal modules (`domain`, `application`, `infrastructure-*`, `main`), Konsist, ktlint and detekt in a pre-commit hook, CI, agent and review workflows |
 | `templates/spring-boot-api/` | The same with Spring Boot 4 (Spring MVC) instead of Ktor |
 | `docs/setup.md` | One-time setup steps |
@@ -36,6 +37,8 @@ claude plugin install factory-core@software-factory --scope project
 claude plugin install kotlin-factory@software-factory --scope project
 ```
 
+A project with a frontend also installs `angular-factory@software-factory` the same way.
+
 Use `--scope local` instead to enable them in that project for you only, without committing anything (written to `.claude/settings.local.json`).
 
 - **Starting a new project** (before any project exists): load the plugins and their dependencies for one session only (without its dependencies, `kotlin-factory` stays disabled), then scaffold:
@@ -50,6 +53,17 @@ claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/
 Claude Code keeps the downloaded plugin files in its plugin cache under `~/.claude/plugins`, but they are only loaded in the projects that enable them.
 
 `factory-core` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it. Its `tdd` skill is denied in the templates' `.claude/settings.json` (`"permissions": {"deny": ["Skill(mattpocock-skills:tdd)"]}`): the factory's own `tdd` skill is the only one.
+
+## Frontend (Angular)
+
+`/angular-factory:new-frontend` adds a `frontend` Maven module to an API project, so `./mvnw verify` stays the only gate: Maven downloads Node (latest LTS) into `frontend/node`, runs `npm ci`, then ESLint and Prettier, Knip, the Vitest tests and the production build. Nothing is installed globally.
+
+- **Always the latest Angular**: the scaffold runs `ng new` with `@angular/cli@latest` (zoneless, Vitest, strict TypeScript), then applies the factory overlay. The factory CI rebuilds the three variants every week to catch a new Angular release early. In each project, the weekly `Angular update` workflow runs `ng update` through the agent and opens a PR when a new stable version is out; Dependabot handles the rest of npm and leaves Angular majors to that workflow.
+- **UI option chosen at scaffold time**: neutral (plain SCSS), Angular Material or Tailwind CSS.
+- **Architecture**: `src/app/features/<feature>/{domain,application,infrastructure,ui}`; ports are abstract classes bound in `app.config.ts`. ESLint `eslint-plugin-boundaries` fails the build on a wrong import.
+- **Contract**: the API types are generated from `infrastructure-api/src/main/resources/openapi.yaml` by `@hey-api/openapi-ts` before each build, lint and test. They are not committed.
+- **Development**: `npm start` in `frontend/` (with `frontend/node` on the `PATH`) serves the app and proxies `/api` and `/health` to the API on port 8080.
+- **Not covered yet**: authentication, SSR, PWA, end-to-end tests, i18n, deployment, coverage thresholds.
 
 ## The flow in one picture
 
@@ -83,6 +97,10 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Dependency hygiene | `dependency-hygiene` skill | Dependabot, weekly OWASP dependency-check |
 | Commit messages start with `[<branch>]` | `commit-message-prefix` rule | `prepare-commit-msg` (adds it) and `commit-msg` (checks it) hooks, CI on every PR commit |
 | Trunk-based, no commit or push on `main`, no force push, no skipped checks or hooks | `branch-per-change` skill, rules | `PreToolUse` git guard hook |
+| Angular: block bodies, no comments, no default parameters, one class per file, `readonly` properties and signals, stepdown order, strict types, OnPush, accessible templates | `angular-conventions` rule | ESLint (factory rules `stepdown` and `no-comments`, typescript-eslint strict, angular-eslint), TypeScript `strict`, `strictTemplates` |
+| Angular: feature layers `domain`, `application`, `infrastructure`, `ui` | `frontend-architecture` rule, `angular-hexagonal` skill | ESLint `boundaries/dependencies` |
+| Angular: no dead code, no unused dependency | `angular-conventions` rule | Knip, TypeScript `noUnusedLocals`, `noUnusedParameters` |
+| npm vulnerabilities | `dependency-hygiene` skill | `npm audit --omit=dev --audit-level=high` in CI, Dependabot |
 | Definition of done | `definition-of-done` skill | agent and review checklists |
 
 ## Skills
@@ -92,10 +110,13 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | `factory-core:implement-ticket` | Agent: one issue to one pull request |
 | `factory-core:review-pull-request` | Agent: review a PR against its ticket and the standards |
 | `kotlin-factory:new-api` | Scaffold a new API from a template (Ktor or Spring Boot) |
+| `angular-factory:new-frontend` | Add an Angular frontend module to an API project (neutral, Material or Tailwind) |
+| `angular-factory:update-angular` | Agent: update Angular to the latest stable version |
 | `factory-core:onboard-repo` | Connect a repository to the factory |
 | `factory-core`: `tdd`, `given-when-then`, `clean-code`, `branch-per-change` | How code and tests are written |
 | `factory-core`: `dependency-hygiene`, `definition-of-done` | Standards for every stack |
 | `kotlin-factory`: `hexagonal-architecture`, `domain-driven-design`, `kotlin-idioms`, `rest-api-design` | Kotlin standards |
+| `angular-factory`: `angular-hexagonal` | Angular standards |
 
 ## License
 

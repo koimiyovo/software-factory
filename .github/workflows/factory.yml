@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: '0 4 * * 1'
+
+env:
+  MAVEN_ARGS: -Daether.connector.http.retryHandler.count=8 -Daether.connector.http.retryHandler.interval=10000
 
 jobs:
   template:
@@ -30,6 +35,37 @@ jobs:
 
       - name: Style checks of the template (ktlint, detekt)
         run: ./mvnw -B -ntp ktlint:check detekt:check
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ui: [neutral, material, tailwind]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Scaffold a ${{ matrix.ui }} frontend on the Ktor template, with the latest Angular
+        run: |
+          cp -R templates/ktor-api "$RUNNER_TEMP/project"
+          git -C "$RUNNER_TEMP/project" init -q
+          plugins/angular-factory/scaffold/scaffold-frontend.sh "$RUNNER_TEMP/project" ${{ matrix.ui }}
+
+      - name: Verify the project with its frontend
+        working-directory: ${{ runner.temp }}/project
+        run: ./mvnw -B -ntp verify
+
+      - name: Test the factory ESLint rules
+        env:
+          NODE_PATH: ${{ runner.temp }}/project/frontend/node_modules
+        run: '"$RUNNER_TEMP/project/frontend/node/node" --test plugins/angular-factory/tests/'
 
   guard:
     runs-on: ubuntu-latest

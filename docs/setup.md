@@ -4,7 +4,7 @@
 
 0. Install and sign in to the GitHub CLI: `brew install gh` then `gh auth login`. The spec and ticket skills publish to GitHub through it.
 1. Nothing to install globally: the plugins are enabled per project (see the README).
-2. In each factory project, install the plugins with `--scope project` (see the README), then check that `/factory-core:`, `/kotlin-factory:` and `/mattpocock-skills:` skills are listed.
+2. In each factory project, install the plugins with `--scope project` (see the README), then check that `/factory-core:`, `/kotlin-factory:` and `/mattpocock-skills:` skills are listed (and `/angular-factory:` in a project with a frontend).
 
 ## 2. The Factory board
 
@@ -28,6 +28,7 @@ Run `/factory-core:onboard-repo` in the repository, then follow the steps it giv
    - `software-factory` private: `https://x-access-token:<token>@github.com/koimiyovo/software-factory.git`, with a fine-grained token that has read-only Contents access to this repository only.
    - `software-factory` public: `https://github.com/koimiyovo/software-factory.git`.
 4. Optional: `NVD_API_KEY` for the weekly OWASP dependency check.
+5. With a frontend (`/angular-factory:new-frontend`): nothing more to store. The weekly `Angular update` workflow uses the same `CLAUDE_CODE_OAUTH_TOKEN`, and only spends quota when a new stable Angular is out; run it by hand from the Actions tab with "Run workflow".
 
 ## 4. Limits to know
 
