@@ -12,6 +12,7 @@
 3. In the project's Workflows, turn on:
    - "Item added to project": set Status to Backlog.
    - "Auto-add to project": filter `is:issue,pr is:open` for each factory repository.
+   - "Pull request linked to issue": set Status to Review (the agent's PR body says `Closes #N`, so its issue moves to Review when the PR opens).
    - "Pull request merged" and "Item closed": set Status to Done.
 
 Moving a card to **Agent** is a visual marker only: GitHub Actions cannot react to board moves. The trigger is the `ready-for-agent` label.
