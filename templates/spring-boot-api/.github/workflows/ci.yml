@@ -37,6 +37,11 @@ jobs:
       - name: Style backstop (same checks as the pre-commit hook)
         run: ./mvnw -B -ntp ktlint:check detekt:check
 
+      - name: Frontend vulnerabilities (npm audit, production packages, high and critical)
+        if: hashFiles('frontend/package-lock.json') != ''
+        working-directory: frontend
+        run: PATH="$PWD/node:$PATH" npm audit --omit=dev --audit-level=high
+
       - name: Add this run to the ticket report
         if: always() && github.event_name == 'pull_request'
         env:
