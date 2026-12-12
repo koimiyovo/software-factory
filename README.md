@@ -1,13 +1,14 @@
 # software-factory
 
-An AI software factory for Kotlin applications, built on Claude Code. It speeds up starting a new app or a new feature, and frames the work with written specs, small tickets, TDD, automated checks and human-merged pull requests.
+An AI software factory for Kotlin applications (and their frontends), built on Claude Code. It speeds up starting a new app or a new feature, and frames the work with written specs, small tickets, TDD, automated checks and human-merged pull requests.
 
 ## What is in this repository
 
 | Path | What it is |
 |---|---|
 | `.claude-plugin/marketplace.json` | The `software-factory` Claude Code plugin marketplace |
-| `plugins/kotlin-factory/` | The `kotlin-factory` plugin: coding rules, skills and git guardrails |
+| `plugins/factory-core/` | The `factory-core` plugin, independent of the stack: ticket-to-PR agent flow, TDD, Given-When-Then, clean code, definition of done, shared coding rules, commit prefix and git guardrails |
+| `plugins/kotlin-factory/` | The `kotlin-factory` plugin (depends on `factory-core`): Kotlin conventions, hexagonal DDD checked by Konsist, REST API design, the backend templates |
 | `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, Domain-Driven Design in hexagonal modules (`domain`, `application`, `infrastructure-*`, `main`), Konsist, ktlint and detekt in a pre-commit hook, CI, agent and review workflows |
 | `templates/spring-boot-api/` | The same with Spring Boot 4 (Spring MVC) instead of Ktor |
 | `docs/setup.md` | One-time setup steps |
@@ -21,32 +22,34 @@ The plugins are enabled per project, not for every Claude Code session on the ma
 
 ```bash
 claude plugin install mattpocock-skills@mattpocock --scope project
+claude plugin install factory-core@software-factory --scope project
 claude plugin install kotlin-factory@software-factory --scope project
 ```
 
-  Start a new session (or `/reload-plugins`) and check `/plugin`: both must show as enabled.
+  Start a new session (or `/reload-plugins`) and check `/plugin`: all three must show as enabled.
 - **An existing project**: run these commands from the project's root. They write to the project's `.claude/settings.json`, which you commit:
 
 ```bash
 claude plugin marketplace add mattpocock/skills --scope project
 claude plugin marketplace add koimiyovo/software-factory --scope project
+claude plugin install factory-core@software-factory --scope project
 claude plugin install kotlin-factory@software-factory --scope project
 ```
 
 Use `--scope local` instead to enable them in that project for you only, without committing anything (written to `.claude/settings.local.json`).
 
-- **Starting a new project** (before any project exists): load the plugin and its `mattpocock-skills` dependency for one session only (without the dependency, `kotlin-factory` stays disabled), then scaffold:
+- **Starting a new project** (before any project exists): load the plugins and their dependencies for one session only (without its dependencies, `kotlin-factory` stays disabled), then scaffold:
 
 ```bash
 git clone https://github.com/koimiyovo/software-factory ~/software-factory
 git clone https://github.com/mattpocock/skills ~/mattpocock-skills
-claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/kotlin-factory
+claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/factory-core --plugin-dir ~/software-factory/plugins/kotlin-factory
 # then, in the session: /kotlin-factory:new-api (Ktor or Spring Boot)
 ```
 
 Claude Code keeps the downloaded plugin files in its plugin cache under `~/.claude/plugins`, but they are only loaded in the projects that enable them.
 
-`kotlin-factory` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it. Its `tdd` skill is denied in the templates' `.claude/settings.json` (`"permissions": {"deny": ["Skill(mattpocock-skills:tdd)"]}`): the factory's own `tdd` skill is the only one.
+`factory-core` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it. Its `tdd` skill is denied in the templates' `.claude/settings.json` (`"permissions": {"deny": ["Skill(mattpocock-skills:tdd)"]}`): the factory's own `tdd` skill is the only one.
 
 ## The flow in one picture
 
@@ -68,7 +71,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Practice | Asked by | Enforced by |
 |---|---|---|
 | Formatting (ktlint `intellij_idea` style) and static analysis | `.editorconfig`, detekt config | pre-commit hook, CI backstop |
-| Block bodies, no default parameters, no `!!`, one class or object per file | rules loaded at session start | Konsist tests, detekt |
+| Block bodies, no default parameters, no `!!`, one type per file | `factory-core` rules, `kotlin-conventions` rule | Konsist tests, detekt |
 | Code that reads like a book: intention-revealing names, small functions, stepdown order (callers before callees) | `read-like-a-book` rule, `clean-code` skill | Konsist (order), review (names) |
 | No comments, except a justified one-line `// Why: ...` | `no-comments` rule | Konsist, review |
 | Immutability: `val` properties, no mutable collection in public signatures, immutable data classes | `immutability` rule | Konsist, detekt |
@@ -86,12 +89,13 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 
 | Skill | Use |
 |---|---|
-| `implement-ticket` | Agent: one issue to one pull request |
-| `review-pull-request` | Agent: review a PR against its ticket and the standards |
-| `new-api` | Scaffold a new API from a template (Ktor or Spring Boot) |
-| `onboard-repo` | Connect a repository to the factory |
-| `tdd`, `given-when-then`, `clean-code`, `branch-per-change` | How code and tests are written |
-| `hexagonal-architecture`, `domain-driven-design`, `kotlin-idioms`, `rest-api-design`, `dependency-hygiene`, `definition-of-done` | Standards |
+| `factory-core:implement-ticket` | Agent: one issue to one pull request |
+| `factory-core:review-pull-request` | Agent: review a PR against its ticket and the standards |
+| `kotlin-factory:new-api` | Scaffold a new API from a template (Ktor or Spring Boot) |
+| `factory-core:onboard-repo` | Connect a repository to the factory |
+| `factory-core`: `tdd`, `given-when-then`, `clean-code`, `branch-per-change` | How code and tests are written |
+| `factory-core`: `dependency-hygiene`, `definition-of-done` | Standards for every stack |
+| `kotlin-factory`: `hexagonal-architecture`, `domain-driven-design`, `kotlin-idioms`, `rest-api-design` | Kotlin standards |
 
 ## License
 

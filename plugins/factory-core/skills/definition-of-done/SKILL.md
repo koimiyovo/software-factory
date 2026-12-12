@@ -15,16 +15,16 @@ Go through every line. If one fails, fix it before opening the PR; if it cannot 
 
 ## Quality gates
 
-- [ ] `./mvnw verify` passes (tests and Konsist) and every commit went through the pre-commit hook (ktlint, detekt). Never `--no-verify`.
+- [ ] `./mvnw verify` passes (tests, architecture checks, and the frontend checks when there is a frontend) and every commit went through the pre-commit hook (the stack's linters). Never `--no-verify`.
 - [ ] Tests were written first (tdd skill) and follow given-when-then.
 - [ ] No rule weakened: no test, lint rule or architecture check disabled, skipped or deleted to get green.
 
 ## Code
 
 - [ ] The code reads like a book (clean-code skill): intention-revealing names from the glossary, small functions, stepdown order, no comment except a justified `// Why:`.
-- [ ] Factory rules respected: block bodies, no comments, no default parameters, no `!!`, one class per file, architecture boundaries, commit messages prefixed with `[<branch>]`.
-- [ ] Code sits in the right module with the right names (hexagonal-architecture skill) and the model follows domain-driven-design: value objects instead of primitives, rules in the aggregates.
-- [ ] Endpoints follow rest-api-design, including Problem Details errors; `openapi.yaml` describes them and every route test checks its response with `OpenApiContract`.
+- [ ] Factory rules respected: block bodies, no comments, no default parameters, one type per file, immutability, no dead code, commit messages prefixed with `[<branch>]`, and the rules of the stack plugin.
+- [ ] Kotlin: code sits in the right module with the right names (hexagonal-architecture skill) and the model follows domain-driven-design: value objects instead of primitives, rules in the aggregates.
+- [ ] Kotlin: endpoints follow rest-api-design, including Problem Details errors; `openapi.yaml` describes them and every route test checks its response with `OpenApiContract`.
 - [ ] No new dependency without the dependency-hygiene justification.
 - [ ] No secret, token, personal data or credentials in code, config, tests or logs.
 

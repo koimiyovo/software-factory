@@ -4,7 +4,7 @@
 
 0. Install and sign in to the GitHub CLI: `brew install gh` then `gh auth login`. The spec and ticket skills publish to GitHub through it.
 1. Nothing to install globally: the plugins are enabled per project (see the README).
-2. In each factory project, install the plugins with `--scope project` (see the README), then check that `/kotlin-factory:` and `/mattpocock-skills:` skills are listed.
+2. In each factory project, install the plugins with `--scope project` (see the README), then check that `/factory-core:`, `/kotlin-factory:` and `/mattpocock-skills:` skills are listed.
 
 ## 2. The Factory board
 
@@ -20,7 +20,7 @@ Moving a card to **Agent** is a visual marker only: GitHub Actions cannot react 
 
 ## 3. Per repository
 
-Run `/kotlin-factory:onboard-repo` in the repository, then follow the steps it gives you:
+Run `/factory-core:onboard-repo` in the repository, then follow the steps it gives you:
 
 1. Install the Claude GitHub App on the repository (`/install-github-app` in Claude Code).
 2. `claude setup-token` and store the token as the secret `CLAUDE_CODE_OAUTH_TOKEN`. Agent runs and reviews use your Claude subscription quota.
