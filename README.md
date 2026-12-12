@@ -27,11 +27,12 @@ claude plugin install kotlin-factory@software-factory --scope project
 
 Use `--scope local` instead to enable them in that project for you only, without committing anything (written to `.claude/settings.local.json`).
 
-- **Starting a new project** (before any project exists): load the plugin for one session only, then scaffold:
+- **Starting a new project** (before any project exists): load the plugin and its `mattpocock-skills` dependency for one session only (without the dependency, `kotlin-factory` stays disabled), then scaffold:
 
 ```bash
 git clone https://github.com/koimiyovo/software-factory ~/software-factory
-claude --plugin-dir ~/software-factory/plugins/kotlin-factory
+git clone https://github.com/mattpocock/skills ~/mattpocock-skills
+claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/kotlin-factory
 # then, in the session: /kotlin-factory:new-ktor-api
 ```
 
