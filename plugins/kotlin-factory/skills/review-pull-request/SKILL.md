@@ -7,7 +7,7 @@ description: Review a pull request against its ticket and the factory standards,
 
 1. Read the PR (`gh pr view <number>`) and the issue it closes (`gh issue view <issue>`).
 2. Run the `mattpocock-skills:code-review` skill on the PR diff against `origin/main`, on its two axes:
-   - **Spec**: does the change do what the ticket's acceptance criteria ask, no more, no less? Is each criterion covered by a Given-When-Then test?
+   - **Spec**: does the change do what the ticket's acceptance criteria ask, no more, no less? Check the PR's **Acceptance criteria → tests** table: one row per Given line of the ticket, each test listed exists in the diff and really shows that criterion. A missing row or a test that does not prove its criterion is blocking.
    - **Standards**: the factory rules (block bodies, no comments, no default parameters, no `!!`, one class per file, read like a book, architecture boundaries, commit message prefix, trunk-based), and the clean-code, hexagonal-architecture, domain-driven-design, kotlin-idioms, rest-api-design, dependency-hygiene and definition-of-done skills.
 3. Add a security pass: input validation at the edge, no secrets or personal data in code or logs, no injection (SQL, command, path), errors that leak no internals.
 4. Challenge every `// Why:` comment: keep it only if the code cannot say it; otherwise ask to rename or extract instead.

@@ -29,5 +29,13 @@ You implement exactly one ticket and open one pull request. A human reviews and 
 ## 4. Hand over
 
 1. `git push -u origin <branch>`.
-2. `gh pr create --base main --title "<ticket title>" --body "<body>"`, with a body that has: Summary, How it was tested, `Closes #<number>`, and any definition-of-done item not met.
+2. `gh pr create --base main --title "<ticket title>" --body "<body>"`, with a body that has: Summary, an **Acceptance criteria → tests** table, How it was tested, `Closes #<number>`, and any definition-of-done item not met. The table has one row per Given line of the ticket, in the ticket's order, with the tests that cover it and where they are:
+
+   ```
+   | Acceptance criterion | Tests |
+   |---|---|
+   | Given a blank title, when I create the task, then I get 400 | `domain/.../TaskTitleTest.kt` › `given a blank value when building a title then it is rejected`<br>`infrastructure-api/.../CreateTaskRouteTest.kt` › `given a blank title when posting a task then it answers bad request` |
+   ```
+
+   A criterion without a test is written `none` with the reason; the review treats it as blocking unless the reason holds.
 3. Comment on the issue with the PR link.
