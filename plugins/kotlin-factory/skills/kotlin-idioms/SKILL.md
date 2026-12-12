@@ -5,7 +5,7 @@ description: Write idiomatic, safe Kotlin (null safety without !!, immutability,
 
 # Kotlin idioms
 
-Applies together with the factory rules (block bodies, no comments, no default parameters, no `!!`).
+Kotlin-specific practices. Naming, function size and reading order are in the `clean-code` skill; the factory rules (block bodies, no comments, no default parameters, no `!!`) apply too.
 
 ## Null safety
 
@@ -28,11 +28,10 @@ Applies together with the factory rules (block bodies, no comments, no default p
 - A sealed result (`sealed interface TransferResult`) is reserved for a use case whose callers must handle several outcomes as normal flow, decided in the ticket or an ADR.
 - Never `catch (e: Exception)` in `domain` or `application`. Infrastructure failures are caught, if at all, in their adapter.
 
-## Functions and classes
+## Classes and concurrency
 
-- Small functions with one level of abstraction. Extract and name rather than nest.
 - Classes are `final` by default; open them only for a reason. Prefer composition.
-- Constructor injection only. No `object` singletons holding state.
+- No `object` singletons holding state.
 - Coroutines: suspend functions for I/O, structured concurrency, no `GlobalScope`, no `runBlocking` outside `main` and tests.
 
 ## Collections

@@ -46,7 +46,7 @@ claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/
 
 Claude Code keeps the downloaded plugin files in its plugin cache under `~/.claude/plugins`, but they are only loaded in the projects that enable them.
 
-`kotlin-factory` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it.
+`kotlin-factory` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it. Its `tdd` skill is denied in the templates' `.claude/settings.json` (`"permissions": {"deny": ["Skill(mattpocock-skills:tdd)"]}`): the factory's own `tdd` skill is the only one.
 
 ## The flow in one picture
 
@@ -68,7 +68,9 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Practice | Asked by | Enforced by |
 |---|---|---|
 | Formatting (ktlint `intellij_idea` style) and static analysis | `.editorconfig`, detekt config | pre-commit hook, CI backstop |
-| Block bodies, no default parameters, no comments, no `!!`, one class or object per file | rules loaded at session start | Konsist tests, detekt |
+| Block bodies, no default parameters, no `!!`, one class or object per file | rules loaded at session start | Konsist tests, detekt |
+| Code that reads like a book: intention-revealing names, small functions, stepdown order (callers before callees) | `read-like-a-book` rule, `clean-code` skill | Konsist (order), review (names) |
+| No comments, except a justified one-line `// Why: ...` | `no-comments` rule | Konsist, review |
 | DDD hexagonal modules: `XxxUseCase` → `XxxService`, adapters in `infrastructure-*` modules, value objects instead of primitives, framework-free domain and application | `hexagonal-architecture`, `domain-driven-design` skills | Maven module graph, Konsist tests |
 | TDD (red, green, refactor), Given-When-Then | `tdd`, `given-when-then` skills | review |
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |
@@ -86,7 +88,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | `review-pull-request` | Agent: review a PR against its ticket and the standards |
 | `new-api` | Scaffold a new API from a template (Ktor or Spring Boot) |
 | `onboard-repo` | Connect a repository to the factory |
-| `tdd`, `given-when-then`, `branch-per-change` | How code and tests are written |
+| `tdd`, `given-when-then`, `clean-code`, `branch-per-change` | How code and tests are written |
 | `hexagonal-architecture`, `domain-driven-design`, `kotlin-idioms`, `rest-api-design`, `dependency-hygiene`, `definition-of-done` | Standards |
 
 ## License

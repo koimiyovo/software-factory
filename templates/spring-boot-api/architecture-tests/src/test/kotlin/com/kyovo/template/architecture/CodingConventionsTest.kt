@@ -1,6 +1,7 @@
 package com.kyovo.template.architecture
 
 import com.lemonappdev.konsist.api.Konsist
+import com.lemonappdev.konsist.api.declaration.KoFunctionDeclaration
 import com.lemonappdev.konsist.api.verify.assertFalse
 import com.lemonappdev.konsist.api.verify.assertTrue
 import org.junit.jupiter.api.Test
@@ -28,7 +29,7 @@ class CodingConventionsTest {
     }
 
     @Test
-    fun `when inspecting every file then none contains a comment other than the given when then markers`() {
+    fun `when inspecting every file then none contains a comment other than the test markers and the justified why comments`() {
         // When
         val files = allCode.files
 
@@ -60,10 +61,39 @@ class CodingConventionsTest {
         }
     }
 
+    @Test
+    fun `when inspecting every file and class then each function is declared after the first function that calls it`() {
+        // When
+        val topLevelUnits = allCode.files.map { it.functions(includeNested = false, includeLocal = false) }
+        val classUnits = allCode.classes(includeNested = true).map { it.functions(includeNested = false, includeLocal = false) }
+        val objectUnits = allCode.objects(includeNested = true).map { it.functions(includeNested = false, includeLocal = false) }
+
+        // Then
+        (topLevelUnits + classUnits + objectUnits).flatMap { calledBeforeTheirFirstCaller(it) }.assertFalse(strict = false) { true }
+    }
+
     private fun isForbiddenComment(line: String): Boolean {
         val trimmed = line.trim()
         val isComment = trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*")
         val isTestMarker = trimmed in setOf("// Given", "// When", "// Then")
-        return isComment && !isTestMarker
+        val isJustification = trimmed.startsWith("// Why: ")
+        return isComment && !isTestMarker && !isJustification
+    }
+
+    private fun calledBeforeTheirFirstCaller(functions: List<KoFunctionDeclaration>): List<KoFunctionDeclaration> {
+        val ordered = functions.sortedBy { lineOf(it) }
+        return ordered.filterIndexed { index, function ->
+            val call = Regex("(?<![.\\w])${Regex.escape(function.name)}\\(")
+            val firstCaller = ordered.indexOfFirst { it !== function && call.containsMatchIn(bodyOf(it)) }
+            firstCaller > index
+        }
+    }
+
+    private fun lineOf(function: KoFunctionDeclaration): Int {
+        return function.location.split(":").dropLast(1).last().toInt()
+    }
+
+    private fun bodyOf(function: KoFunctionDeclaration): String {
+        return function.text.substringAfter("(")
     }
 }

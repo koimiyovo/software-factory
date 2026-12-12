@@ -21,6 +21,7 @@ Go through every line. If one fails, fix it before opening the PR; if it cannot 
 
 ## Code
 
+- [ ] The code reads like a book (clean-code skill): intention-revealing names from the glossary, small functions, stepdown order, no comment except a justified `// Why:`.
 - [ ] Factory rules respected: block bodies, no comments, no default parameters, no `!!`, one class per file, architecture boundaries, commit messages prefixed with `[<branch>]`.
 - [ ] Code sits in the right module with the right names (hexagonal-architecture skill) and the model follows domain-driven-design: value objects instead of primitives, rules in the aggregates.
 - [ ] Endpoints follow rest-api-design, including Problem Details errors and the OpenAPI description.
