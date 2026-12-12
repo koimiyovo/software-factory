@@ -19,7 +19,9 @@ class DomainDrivenDesignTest {
         val domainFiles = productionCode.files.filter { it.packagee?.name?.startsWith("$BASE_PACKAGE.domain") == true }
 
         // Then
-        domainFiles.assertTrue { file ->
+        domainFiles.assertTrue(
+            additionalMessage = "Skill hexagonal-architecture: domain code lives in model, port.primary or port.secondary.",
+        ) { file ->
             val packageName = file.packagee?.name.orEmpty()
             allowedDomainPackages.any { packageName == it || packageName.startsWith("$it.") }
         }
@@ -28,7 +30,9 @@ class DomainDrivenDesignTest {
     @Test
     fun `when inspecting the primary ports then each interface is a use case with a single execute function`() {
         // Then
-        useCases.assertTrue { useCase ->
+        useCases.assertTrue(
+            additionalMessage = "Skill hexagonal-architecture: a primary port is an XxxUseCase with a single execute function.",
+        ) { useCase ->
             useCase.name.endsWith("UseCase") && useCase.functions().map { it.name } == listOf("execute")
         }
     }
@@ -39,7 +43,13 @@ class DomainDrivenDesignTest {
         val portTypes = productionCode.classes().filter { it.resideInPackage("$BASE_PACKAGE.domain.port.primary..") }
 
         // Then
-        portTypes.assertTrue(strict = false) { it.name.endsWith("Command") || it.name.endsWith("Query") }
+        portTypes.assertTrue(
+            strict = false,
+            additionalMessage = "Skill hexagonal-architecture: besides use cases, primary ports hold only Commands and Queries.",
+        ) {
+            it.name.endsWith("Command") ||
+                it.name.endsWith("Query")
+        }
     }
 
     @Test
@@ -48,7 +58,9 @@ class DomainDrivenDesignTest {
         val services = productionCode.classes().filter { it.resideInPackage("$BASE_PACKAGE.application..") }
 
         // Then
-        useCases.assertTrue { useCase ->
+        useCases.assertTrue(
+            additionalMessage = "Skill hexagonal-architecture: implement each XxxUseCase in an XxxService in application.",
+        ) { useCase ->
             val serviceName = useCase.name.removeSuffix("UseCase") + "Service"
             services.any { it.name == serviceName && it.hasParentWithName(useCase.name) }
         }
@@ -60,7 +72,9 @@ class DomainDrivenDesignTest {
         val services = productionCode.classes().withNameEndingWith("Service")
 
         // Then
-        services.assertTrue { service ->
+        services.assertTrue(
+            additionalMessage = "Skill hexagonal-architecture: an XxxService lives in application and implements XxxUseCase.",
+        ) { service ->
             val useCaseName = service.name.removeSuffix("Service") + "UseCase"
             service.resideInPackage("$BASE_PACKAGE.application..") && service.hasParentWithName(useCaseName)
         }
@@ -73,7 +87,12 @@ class DomainDrivenDesignTest {
         val adapters = productionCode.classes().filter { adapter -> portNames.any { adapter.hasParentWithName(it) } }
 
         // Then
-        adapters.assertTrue(strict = false) { it.resideInPackage("$BASE_PACKAGE.infrastructure..") }
+        adapters.assertTrue(
+            strict = false,
+            additionalMessage = "Skill hexagonal-architecture: secondary ports are implemented in an infrastructure-* module.",
+        ) {
+            it.resideInPackage("$BASE_PACKAGE.infrastructure..")
+        }
     }
 
     @Test
@@ -83,7 +102,12 @@ class DomainDrivenDesignTest {
         val properties = domainTypes.flatMap { it.properties(includeNested = false) }
 
         // Then
-        properties.assertFalse(strict = false) { isPrimitive(it.type) }
+        properties.assertFalse(
+            strict = false,
+            additionalMessage = "Skill domain-driven-design: wrap primitive values in a @JvmInline value class value object.",
+        ) {
+            isPrimitive(it.type)
+        }
     }
 
     @Test
@@ -92,7 +116,9 @@ class DomainDrivenDesignTest {
         val functions = (useCases + secondaryPorts).flatMap { it.functions() }
 
         // Then
-        functions.assertFalse { function ->
+        functions.assertFalse(
+            additionalMessage = "Skill domain-driven-design: port signatures use value objects, not primitive values.",
+        ) { function ->
             val parameterTypes = function.parameters.map { it.type }
             (parameterTypes + listOfNotNull(function.returnType)).any { isPrimitive(it) }
         }

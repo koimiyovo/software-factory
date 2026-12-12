@@ -11,7 +11,13 @@ description: Review a pull request against its ticket and the factory standards,
    - **Standards**: the factory rules (block bodies, no comments, no default parameters, no `!!`, one class per file, read like a book, architecture boundaries, commit message prefix, trunk-based), and the clean-code, hexagonal-architecture, domain-driven-design, kotlin-idioms, rest-api-design, dependency-hygiene and definition-of-done skills.
 3. Add a security pass: input validation at the edge, no secrets or personal data in code or logs, no injection (SQL, command, path), errors that leak no internals.
 4. Challenge every `// Why:` comment: keep it only if the code cannot say it; otherwise ask to rename or extract instead.
-5. Post one inline comment per concrete finding on the line concerned, with the fix you suggest. Skip style nits that ktlint or detekt already check.
-6. Post one summary comment (`gh pr comment`): verdict (ready to merge / changes needed), findings grouped by severity (blocking, should fix, optional), and the definition-of-done items not met.
+5. Post one inline comment per concrete finding on the line concerned. Every finding names the rule it breaks, so the author learns the rule, not just the fix:
+   ```
+   **[clean-code › Functions › No flag arguments]** should fix
+   `render(isSummary)` does two things depending on a boolean.
+   Suggested fix: split into `renderSummary()` and `renderDetails()`.
+   ```
+   The reference is the rule file or the skill, then its section and its bullet (`no-comments`, `domain-driven-design › Rules › No primitives outside value objects`, `rest-api-design › Status codes`). A finding that matches no written rule says so (`[no written rule]`) and suggests adding one. Skip style nits that ktlint or detekt already check.
+6. Post one summary comment (`gh pr comment`): verdict (ready to merge / changes needed), findings grouped by severity (blocking, should fix, optional), each with its rule reference, and the definition-of-done items not met.
 
 Do not approve, merge, push or edit code. The human decides.

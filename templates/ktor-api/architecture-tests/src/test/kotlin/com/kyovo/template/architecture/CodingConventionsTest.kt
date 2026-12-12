@@ -15,7 +15,9 @@ class CodingConventionsTest {
         val functions = allCode.functions(includeNested = true, includeLocal = true)
 
         // Then
-        functions.assertFalse { it.hasExpressionBody }
+        functions.assertFalse(
+            additionalMessage = "Rule block-bodies: write a block body with an explicit return.",
+        ) { it.hasExpressionBody }
     }
 
     @Test
@@ -25,7 +27,11 @@ class CodingConventionsTest {
         val constructorParameters = allCode.classes(includeNested = true).flatMap { it.constructors }.flatMap { it.parameters }
 
         // Then
-        (functionParameters + constructorParameters).assertFalse { it.hasDefaultValue() }
+        (functionParameters + constructorParameters).assertFalse(
+            additionalMessage = "Rule no-default-parameters: pass every argument explicitly, or write a second function.",
+        ) {
+            it.hasDefaultValue()
+        }
     }
 
     @Test
@@ -34,7 +40,11 @@ class CodingConventionsTest {
         val files = allCode.files
 
         // Then
-        files.assertFalse { file -> file.text.lines().any { line -> isForbiddenComment(line) } }
+        files.assertFalse(
+            additionalMessage = "Rule no-comments: rename or extract; only a one-line // Why: comment is allowed.",
+        ) { file ->
+            file.text.lines().any { line -> isForbiddenComment(line) }
+        }
     }
 
     @Test
@@ -43,7 +53,9 @@ class CodingConventionsTest {
         val files = allCode.files.filterNot { it.path.contains("/architecture-tests/") }
 
         // Then
-        files.assertFalse { it.text.contains("!!") }
+        files.assertFalse(
+            additionalMessage = "Rule no-not-null-assertion: handle absence with ?., ?: or when.",
+        ) { it.text.contains("!!") }
     }
 
     @Test
@@ -52,7 +64,9 @@ class CodingConventionsTest {
         val files = allCode.files
 
         // Then
-        files.assertTrue { file ->
+        files.assertTrue(
+            additionalMessage = "Rule one-class-per-file: move each top-level type to its own file named after it.",
+        ) { file ->
             val classes = file.classes(includeNested = false).size
             val interfaces = file.interfaces(includeNested = false).size
             val objects = file.objects(includeNested = false).size
@@ -69,7 +83,14 @@ class CodingConventionsTest {
         val objectUnits = allCode.objects(includeNested = true).map { it.functions(includeNested = false, includeLocal = false) }
 
         // Then
-        (topLevelUnits + classUnits + objectUnits).flatMap { calledBeforeTheirFirstCaller(it) }.assertFalse(strict = false) { true }
+        (topLevelUnits + classUnits + objectUnits).flatMap {
+            calledBeforeTheirFirstCaller(it)
+        }.assertFalse(
+            strict = false,
+            additionalMessage = "Rule read-like-a-book: move each listed function below the first function that calls it.",
+        ) {
+            true
+        }
     }
 
     private fun isForbiddenComment(line: String): Boolean {

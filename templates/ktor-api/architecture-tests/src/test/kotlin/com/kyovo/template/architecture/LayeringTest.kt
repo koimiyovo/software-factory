@@ -32,7 +32,9 @@ class LayeringTest {
         val infrastructureFiles = productionCode.files.filter { it.packagee?.name?.startsWith("$BASE_PACKAGE.infrastructure.") == true }
 
         // Then
-        infrastructureFiles.assertFalse { file ->
+        infrastructureFiles.assertFalse(
+            additionalMessage = "Rule architecture-boundaries: an infrastructure-* module depends on domain only.",
+        ) { file ->
             val ownModule = file.packagee?.name.orEmpty().split(".").take(INFRASTRUCTURE_MODULE_DEPTH).joinToString(".")
             file.imports.any { it.name.startsWith("$BASE_PACKAGE.infrastructure.") && !it.name.startsWith("$ownModule.") }
         }
@@ -47,7 +49,11 @@ class LayeringTest {
         }
 
         // Then
-        innerFiles.assertFalse { file -> file.imports.any { import -> frameworkPackages.any { import.name.startsWith(it) } } }
+        innerFiles.assertFalse(
+            additionalMessage = "Rule architecture-boundaries: domain and application import no framework.",
+        ) { file ->
+            file.imports.any { import -> frameworkPackages.any { import.name.startsWith(it) } }
+        }
     }
 
     private companion object {
