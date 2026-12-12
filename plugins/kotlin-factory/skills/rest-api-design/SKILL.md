@@ -19,16 +19,15 @@ description: Design or change REST endpoints consistently (resource naming, HTTP
 | Created | 201 with a `Location` header |
 | Accepted for async work | 202 |
 | Success with no body | 204 |
-| Malformed or invalid input | 400 |
+| Malformed or invalid input (`InvalidValueException`) | 400 |
 | Not authenticated / not allowed | 401 / 403 |
-| Not found | 404 |
-| Conflict with current state (duplicate, version mismatch) | 409 |
-| Valid syntax but business rule refused | 422 |
+| Not found (`NotFoundException`) | 404 |
+| Conflict with current state or a business rule refused (`ConflictException`) | 409 |
 | Unexpected failure | 500, with no internal detail leaked |
 
 ## Errors: Problem Details (RFC 9457)
 
-Every error body is `application/problem+json` with `type`, `title`, `status`, `detail`, `instance`. Use a stable `type` URI per business error (for example `/problems/insufficient-funds`) and add extension members for machine-readable details (`invalidFields`). Map domain errors (sealed types) to problems in the `app` layer, in one place.
+Every error body is `application/problem+json` with `type`, `title`, `status`, `detail`, `instance`. Use a stable `type` URI per business error (for example `/problems/insufficient-funds`) and add extension members for machine-readable details (`invalidFields`). Domain exceptions become problems in one place in `infrastructure-api` (`ProblemDetails.kt` in Ktor, `DomainExceptionHandler` in Spring); a new error category needs an ADR.
 
 ## Collections
 
@@ -37,7 +36,7 @@ Every error body is `application/problem+json` with `type`, `title`, `status`, `
 
 ## Versioning and contract
 
-- Every business endpoint lives under a versioned prefix `/api/v{n}/...` (`/api/v1/accounts`). Only technical endpoints (`/health`) sit outside it. In the Ktor template, add routes inside `route(apiVersion(n))` in `ApiRoutes.kt`; in the Spring Boot template, map controllers with `@RequestMapping(API_V1)`. `RoutesVersioningTest` fails the build otherwise.
+- Every business endpoint lives under a versioned prefix `/api/v{n}/...` (`/api/v1/accounts`). Only technical endpoints (`/health`) sit outside it. In the Ktor template, add routes inside `route(apiVersion(n))` in `infrastructure-api/.../ApiRoutes.kt`; in the Spring Boot template, map controllers with `@RequestMapping(API_V1)`. `RoutesVersioningTest` fails the build otherwise.
 - Additive changes (new optional fields, new endpoints) stay in the current version. A breaking change opens the next version (`/api/v2/...`) next to the previous one, which keeps working until its clients have moved. Record the new version and the retirement plan of the old one in an ADR.
 - Keep the OpenAPI description in sync with the code in the same PR. A route without its OpenAPI entry is not done.
 

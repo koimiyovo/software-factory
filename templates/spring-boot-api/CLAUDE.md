@@ -6,10 +6,15 @@ This project is built with the software factory (`kotlin-factory` plugin). Its r
 
 - Java 25, Maven wrapper: `./mvnw verify` runs the tests and the Konsist architecture tests. It must pass before any PR. It also installs the git hooks (`core.hooksPath=.githooks`).
 - Style: the pre-commit hook runs ktlint and detekt on the Kotlin files of each commit (CLI jars fetched once into `target/lint-tools`). Fix with `./mvnw ktlint:format`. CI runs the same checks as a backstop.
-- Modules, from the inside out: `domain` (pure Kotlin, no framework), `application` (use cases and ports), `infrastructure` (adapters implementing the ports), `app` (Spring Boot: controllers, configuration classes wiring the use cases as beans, `main`). `architecture-tests` enforces the layering and the coding conventions.
-
-- HTTP: business controllers are mapped under `/api/v{n}` (`@RequestMapping(API_V1)`, see `app/.../http/ApiPaths.kt` and the rest-api-design skill); `RoutesVersioningTest` enforces it. Errors are Problem Details (`spring.mvc.problemdetails.enabled`).
-- Use cases and adapters are plain Kotlin classes, declared as beans in `app/.../configuration`; no Spring annotation outside `app`.
+- Modules (Domain-Driven Design, hexagonal; see the `hexagonal-architecture` and `domain-driven-design` skills and `docs/adr/`):
+  - `domain`: pure Kotlin. `model` (aggregates, entities, value objects, domain exceptions), `port.primary` (`XxxUseCase` interfaces with their `Command`/`Query`), `port.secondary` (interfaces the domain needs, named by role: `TaskRepository`, `Clock`).
+  - `application`: one `XxxService` per `XxxUseCase` (`CreateTaskUseCase` → `CreateTaskService`). Plain Kotlin, no Spring annotation.
+  - `infrastructure-*`: one module per kind of adapter, depending only on `domain`: `infrastructure-api` (Spring MVC controllers, DTOs, `DomainExceptionHandler`), `infrastructure-system` (process-level adapters), and new ones as needed (`infrastructure-persistence`, `infrastructure-notification`…).
+  - `main`: the only module that sees everything: `@SpringBootApplication`, `application.yml`, and `configuration/` classes declaring services and adapters as `@Bean`s.
+  - `architecture-tests`: Konsist checks of the layering, the DDD conventions and the coding conventions.
+- Values: no primitive (`String`, `Int`, `UUID`, `Instant`…) in entities, commands, queries or port signatures; wrap them in `@JvmInline value class` value objects that validate in `init`.
+- HTTP: business controllers are mapped under `/api/v{n}` (`@RequestMapping(API_V1)`, see `infrastructure-api/.../ApiPaths.kt` and the rest-api-design skill); `RoutesVersioningTest` enforces it. Errors are Problem Details: domain exceptions (`InvalidValueException`, `NotFoundException`, `ConflictException`) become 400/404/409 in `DomainExceptionHandler`.
+- Controller tests in `infrastructure-api` start a test context (`ApiTestApplication`) with fake use cases; `main` tests the real wiring.
 
 ## Workflow
 

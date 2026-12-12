@@ -22,7 +22,9 @@ Write the test before the code. Write tests with the `given-when-then` skill.
 
 - No production code without a failing test that demands it.
 - Bug fixes: the regression test stays in the suite and is named after the behaviour, not the ticket.
-- Test at the lowest layer that can show the behaviour (domain, then application, then app). Add a higher-level test only if the bug lives in the wiring.
+- Test at the lowest module that can show the behaviour: `domain`, then `application` (with fakes of the ports), then the adapter. Add a test in `main` only if the bug lives in the wiring.
+- The seams are fixed by the architecture: use case interfaces, secondary ports and HTTP routes. The ticket's acceptance criteria say what to test; no need to agree on seams with the user first.
+- In factory projects this skill takes precedence over `mattpocock-skills:tdd` where they differ: refactoring is step 5 of every loop, not a later review stage.
 - Keep each step small. If green takes more than a few minutes, the test was too big: split it.
 - Don't change a test to make it pass. Change it only if the requirement changed.
 - Run the build before finishing (`./mvnw verify`, or `./gradlew test` on Gradle projects) and report the result.
