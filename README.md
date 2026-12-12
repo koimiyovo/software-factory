@@ -72,6 +72,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Code that reads like a book: intention-revealing names, small functions, stepdown order (callers before callees) | `read-like-a-book` rule, `clean-code` skill | Konsist (order), review (names) |
 | No comments, except a justified one-line `// Why: ...` | `no-comments` rule | Konsist, review |
 | Immutability: `val` properties, no mutable collection in public signatures, immutable data classes | `immutability` rule | Konsist, detekt |
+| No dead code: every type, function, private member, parameter and variable is used by production code | `dead-code` rule | Konsist, detekt |
 | DDD hexagonal modules: `XxxUseCase` → `XxxService`, adapters in `infrastructure-*` modules, value objects instead of primitives, framework-free domain and application | `hexagonal-architecture`, `domain-driven-design` skills | Maven module graph, Konsist tests |
 | TDD (red, green, refactor), Given-When-Then | `tdd`, `given-when-then` skills | review |
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |

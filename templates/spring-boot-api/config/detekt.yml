@@ -10,6 +10,14 @@ style:
     ignorePropertyDeclaration: true
   UnusedPrivateMember:
     active: true
+  UnusedPrivateClass:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UnusedParameter:
+    active: true
+  UnusedImports:
+    active: true
   UseDataClass:
     active: true
   ReturnCount:
