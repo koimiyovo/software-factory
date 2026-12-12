@@ -10,9 +10,12 @@ jobs:
   template:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      matrix:
+        template: [ktor-api, spring-boot-api]
     defaults:
       run:
-        working-directory: templates/ktor-api
+        working-directory: templates/${{ matrix.template }}
     steps:
       - uses: actions/checkout@v5
 
@@ -22,7 +25,7 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Verify the Ktor API template
+      - name: Verify the ${{ matrix.template }} template
         run: ./mvnw -B -ntp verify
 
       - name: Style checks of the template (ktlint, detekt)

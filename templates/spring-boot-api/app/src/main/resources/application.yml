@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: spring-boot-api
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  port: ${PORT:8080}

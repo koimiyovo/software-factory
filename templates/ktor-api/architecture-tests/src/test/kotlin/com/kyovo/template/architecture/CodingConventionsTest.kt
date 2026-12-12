@@ -2,6 +2,7 @@ package com.kyovo.template.architecture
 
 import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.verify.assertFalse
+import com.lemonappdev.konsist.api.verify.assertTrue
 import org.junit.jupiter.api.Test
 
 class CodingConventionsTest {
@@ -42,6 +43,21 @@ class CodingConventionsTest {
 
         // Then
         files.assertFalse { it.text.contains("!!") }
+    }
+
+    @Test
+    fun `when inspecting every file then each one declares at most one top level class or object`() {
+        // When
+        val files = allCode.files
+
+        // Then
+        files.assertTrue { file ->
+            val classes = file.classes(includeNested = false).size
+            val interfaces = file.interfaces(includeNested = false).size
+            val objects = file.objects(includeNested = false).size
+            val topLevelTypes = classes + interfaces + objects
+            topLevelTypes <= 1
+        }
     }
 
     private fun isForbiddenComment(line: String): Boolean {
