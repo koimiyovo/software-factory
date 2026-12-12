@@ -38,3 +38,6 @@ jobs:
 
       - name: Test the git guard hook
         run: plugins/kotlin-factory/scripts/test-guard-git.sh
+
+      - name: Test the commit message hooks of the templates
+        run: scripts/test-commit-msg-hooks.sh

@@ -21,8 +21,9 @@ Go through every line. If one fails, fix it before opening the PR; if it cannot 
 
 ## Code
 
-- [ ] Factory rules respected: block bodies, no comments, no default parameters, no `!!`.
-- [ ] Code sits in the right layer (hexagonal-architecture skill).
+- [ ] The code reads like a book (clean-code skill): intention-revealing names from the glossary, small functions, stepdown order, no comment except a justified `// Why:`.
+- [ ] Factory rules respected: block bodies, no comments, no default parameters, no `!!`, one class per file, architecture boundaries, commit messages prefixed with `[<branch>]`.
+- [ ] Code sits in the right module with the right names (hexagonal-architecture skill) and the model follows domain-driven-design: value objects instead of primitives, rules in the aggregates.
 - [ ] Endpoints follow rest-api-design, including Problem Details errors and the OpenAPI description.
 - [ ] No new dependency without the dependency-hygiene justification.
 - [ ] No secret, token, personal data or credentials in code, config, tests or logs.
@@ -33,5 +34,5 @@ Go through every line. If one fails, fix it before opening the PR; if it cannot 
 
 ## Pull request
 
-- [ ] Branch named after the ticket (`feat/42-...` or `fix/42-...`), up to date with `main`.
+- [ ] Branch named after the ticket (`feature/42-...` or `fix/42-...`), up to date with `main`.
 - [ ] PR body: what changed and why, how it was tested, `Closes #<issue>`, and any deviation from this checklist.

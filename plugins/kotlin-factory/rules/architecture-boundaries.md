@@ -1,3 +1,3 @@
 # Architecture boundaries
 
-Projects are hexagonal: `domain` ← `application` ← `infrastructure` ← `app` (or the same layers as packages). Dependencies point inward only. The domain imports no framework (no Ktor, Spring, Javalin, serialization, persistence). See the `hexagonal-architecture` skill. A Konsist test enforces this: never weaken or delete an architecture test to make a build pass.
+Projects follow Domain-Driven Design in hexagonal modules: `domain` (model, primary and secondary ports) ← `application` (one `XxxService` per `XxxUseCase`); `infrastructure-*` adapter modules depend on `domain` only; `main` wires everything. `domain` and `application` import no framework. Primitive values live only inside value objects. See the `hexagonal-architecture` and `domain-driven-design` skills. Maven and Konsist enforce this: never weaken or delete an architecture test to make a build pass.

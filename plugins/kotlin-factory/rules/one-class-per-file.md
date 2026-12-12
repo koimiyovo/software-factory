@@ -4,14 +4,14 @@ Each Kotlin file declares at most one top-level class, interface, object or enum
 
 ```kotlin
 // Yes: Account.kt
-data class Account(val id: AccountId, val name: String)
+data class Account(val id: AccountId, val name: AccountName)
 
 // Yes: AccountId.kt
 @JvmInline
 value class AccountId(val value: String)
 
 // No: Account.kt
-data class Account(val id: AccountId, val name: String)
+data class Account(val id: AccountId, val name: AccountName)
 value class AccountId(val value: String)
 ```
 

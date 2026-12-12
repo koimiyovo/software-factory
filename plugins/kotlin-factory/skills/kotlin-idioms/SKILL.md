@@ -1,11 +1,11 @@
 ---
 name: kotlin-idioms
-description: Write idiomatic, safe Kotlin (null safety without !!, immutability, sealed results instead of exceptions for business errors, value classes). Use whenever writing or reviewing Kotlin code.
+description: Write idiomatic, safe Kotlin (null safety without !!, immutability, exhaustive when on closed types, value classes, error handling). Use whenever writing or reviewing Kotlin code.
 ---
 
 # Kotlin idioms
 
-Applies together with the factory rules (block bodies, no comments, no default parameters, no `!!`).
+Kotlin-specific practices. Naming, function size and reading order are in the `clean-code` skill; the factory rules (block bodies, no comments, no default parameters, no `!!`) apply too.
 
 ## Null safety
 
@@ -19,19 +19,19 @@ Applies together with the factory rules (block bodies, no comments, no default p
 
 ## Types carry meaning
 
-- Wrap primitive identifiers and quantities in `@JvmInline value class` (`AccountId`, `Amount`) instead of passing raw `String` or `Long`.
+- Wrap primitive values in `@JvmInline value class` value objects (`AccountId`, `Amount`) instead of passing raw `String` or `Long`; the `domain-driven-design` skill gives the rules.
 - Closed sets of cases are `enum class` or `sealed interface`, matched with an exhaustive `when` (no `else` branch on a sealed type).
 
 ## Errors
 
-- Business failures are values, not exceptions: return a sealed result (`sealed interface TransferResult { data class Done(...); data object InsufficientFunds }`).
-- Exceptions are for programming errors and infrastructure failures. Catch them at the edge (adapter or HTTP layer), never `catch (e: Exception)` in the domain.
+- A business failure is a domain exception subclassing `InvalidValueException`, `NotFoundException` or `ConflictException` (see `domain-driven-design`). `infrastructure-api` maps them to Problem Details in one place; nothing else catches them.
+- A sealed result (`sealed interface TransferResult`) is reserved for a use case whose callers must handle several outcomes as normal flow, decided in the ticket or an ADR.
+- Never `catch (e: Exception)` in `domain` or `application`. Infrastructure failures are caught, if at all, in their adapter.
 
-## Functions and classes
+## Classes and concurrency
 
-- Small functions with one level of abstraction. Extract and name rather than nest.
 - Classes are `final` by default; open them only for a reason. Prefer composition.
-- Constructor injection only. No `object` singletons holding state.
+- No `object` singletons holding state.
 - Coroutines: suspend functions for I/O, structured concurrency, no `GlobalScope`, no `runBlocking` outside `main` and tests.
 
 ## Collections

@@ -8,7 +8,7 @@ An AI software factory for Kotlin applications, built on Claude Code. It speeds 
 |---|---|
 | `.claude-plugin/marketplace.json` | The `software-factory` Claude Code plugin marketplace |
 | `plugins/kotlin-factory/` | The `kotlin-factory` plugin: coding rules, skills and git guardrails |
-| `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, hexagonal modules, Konsist, ktlint and detekt in a pre-commit hook, CI, agent and review workflows |
+| `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, Domain-Driven Design in hexagonal modules (`domain`, `application`, `infrastructure-*`, `main`), Konsist, ktlint and detekt in a pre-commit hook, CI, agent and review workflows |
 | `templates/spring-boot-api/` | The same with Spring Boot 4 (Spring MVC) instead of Ktor |
 | `docs/setup.md` | One-time setup steps |
 | `docs/workflow.md` | How a need becomes merged code |
@@ -41,12 +41,12 @@ Use `--scope local` instead to enable them in that project for you only, without
 git clone https://github.com/koimiyovo/software-factory ~/software-factory
 git clone https://github.com/mattpocock/skills ~/mattpocock-skills
 claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/kotlin-factory
-# then, in the session: /kotlin-factory:new-ktor-api or /kotlin-factory:new-spring-boot-api
+# then, in the session: /kotlin-factory:new-api (Ktor or Spring Boot)
 ```
 
 Claude Code keeps the downloaded plugin files in its plugin cache under `~/.claude/plugins`, but they are only loaded in the projects that enable them.
 
-`kotlin-factory` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it.
+`kotlin-factory` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it. Its `tdd` skill is denied in the templates' `.claude/settings.json` (`"permissions": {"deny": ["Skill(mattpocock-skills:tdd)"]}`): the factory's own `tdd` skill is the only one.
 
 ## The flow in one picture
 
@@ -68,12 +68,15 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Practice | Asked by | Enforced by |
 |---|---|---|
 | Formatting (ktlint `intellij_idea` style) and static analysis | `.editorconfig`, detekt config | pre-commit hook, CI backstop |
-| Block bodies, no default parameters, no comments, no `!!`, one class or object per file | rules loaded at session start | Konsist tests, detekt |
-| Hexagonal layering, framework-free domain | `hexagonal-architecture` skill | Konsist tests |
+| Block bodies, no default parameters, no `!!`, one class or object per file | rules loaded at session start | Konsist tests, detekt |
+| Code that reads like a book: intention-revealing names, small functions, stepdown order (callers before callees) | `read-like-a-book` rule, `clean-code` skill | Konsist (order), review (names) |
+| No comments, except a justified one-line `// Why: ...` | `no-comments` rule | Konsist, review |
+| DDD hexagonal modules: `XxxUseCase` → `XxxService`, adapters in `infrastructure-*` modules, value objects instead of primitives, framework-free domain and application | `hexagonal-architecture`, `domain-driven-design` skills | Maven module graph, Konsist tests |
 | TDD (red, green, refactor), Given-When-Then | `tdd`, `given-when-then` skills | review |
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |
 | REST conventions, Problem Details errors | `rest-api-design` skill | tests, review |
 | Dependency hygiene | `dependency-hygiene` skill | Dependabot, weekly OWASP dependency-check |
+| Commit messages start with `[<branch>]` | `commit-message-prefix` rule | `prepare-commit-msg` (adds it) and `commit-msg` (checks it) hooks |
 | Trunk-based, no commit or push on `main`, no force push, no skipped checks or hooks | `branch-per-change` skill, rules | `PreToolUse` git guard hook |
 | Definition of done | `definition-of-done` skill | agent and review checklists |
 
@@ -83,7 +86,11 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 |---|---|
 | `implement-ticket` | Agent: one issue to one pull request |
 | `review-pull-request` | Agent: review a PR against its ticket and the standards |
-| `new-ktor-api`, `new-spring-boot-api` | Scaffold a new API from a template |
+| `new-api` | Scaffold a new API from a template (Ktor or Spring Boot) |
 | `onboard-repo` | Connect a repository to the factory |
-| `tdd`, `given-when-then`, `branch-per-change` | How code and tests are written |
-| `hexagonal-architecture`, `kotlin-idioms`, `rest-api-design`, `dependency-hygiene`, `definition-of-done` | Standards |
+| `tdd`, `given-when-then`, `clean-code`, `branch-per-change` | How code and tests are written |
+| `hexagonal-architecture`, `domain-driven-design`, `kotlin-idioms`, `rest-api-design`, `dependency-hygiene`, `definition-of-done` | Standards |
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). If you redistribute this factory or a work derived from it, keep the [NOTICE](NOTICE) file, which credits the original author.

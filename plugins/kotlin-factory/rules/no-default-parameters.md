@@ -4,14 +4,14 @@ Never give a parameter a default value, in functions, methods or class construct
 
 ```kotlin
 // Yes
-class Wallet(val name: String, val currency: String)
+class Wallet(val name: WalletName, val currency: Currency)
 
 fun format(amount: Int, currency: String): String {
     return "$amount $currency"
 }
 
 // No
-class Wallet(val name: String, val currency: String = "EUR")
+class Wallet(val name: WalletName, val currency: Currency = Currency.EUR)
 
 fun format(amount: Int, currency: String = "EUR"): String {
     return "$amount $currency"
