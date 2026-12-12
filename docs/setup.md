@@ -1,0 +1,34 @@
+# One-time setup
+
+## 1. On your Mac
+
+1. Install the plugins (see the README).
+2. Start a new Claude Code session in any project and check that `/kotlin-factory:` and `/mattpocock-skills:` skills are listed.
+
+## 2. The Factory board
+
+1. On GitHub, create a user-level Project named **Factory** (Projects > New project > Board).
+2. Rename the Status options to: **Backlog**, **Ready**, **Agent**, **Review**, **Done**.
+3. In the project's Workflows, turn on:
+   - "Item added to project": set Status to Backlog.
+   - "Auto-add to project": filter `is:issue,pr is:open` for each factory repository.
+   - "Pull request merged" and "Item closed": set Status to Done.
+
+Moving a card to **Agent** is a visual marker only: GitHub Actions cannot react to board moves. The trigger is the `ready-for-agent` label.
+
+## 3. Per repository
+
+Run `/kotlin-factory:onboard-repo` in the repository, then follow the steps it gives you:
+
+1. Install the Claude GitHub App on the repository (`/install-github-app` in Claude Code).
+2. `claude setup-token` and store the token as the secret `CLAUDE_CODE_OAUTH_TOKEN`. Agent runs and reviews use your Claude subscription quota.
+3. Store the secret `FACTORY_MARKETPLACE_URL` so the agent can install the plugin in CI:
+   - `software-factory` private: `https://x-access-token:<token>@github.com/koimiyovo/software-factory.git`, with a fine-grained token that has read-only Contents access to this repository only.
+   - `software-factory` public: `https://github.com/koimiyovo/software-factory.git`.
+4. Optional: `NVD_API_KEY` for the weekly OWASP dependency check.
+
+## 4. Limits to know
+
+- One ticket at a time: the Agent workflow runs in a single concurrency group. If you label several issues at once, GitHub keeps only the latest pending run, so label the next one after the previous PR is open.
+- Size tickets for one small pull request, about an hour of agent work, so a run fits in the subscription usage window.
+- GitHub Actions minutes: unlimited on public repositories, 2,000 free minutes per month on private ones.

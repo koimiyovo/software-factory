@@ -1,0 +1,37 @@
+---
+name: definition-of-done
+description: The checklist a change must pass before a pull request is opened. Use right before opening or updating a pull request, and when reviewing one.
+---
+
+# Definition of done
+
+Go through every line. If one fails, fix it before opening the PR; if it cannot be fixed, say so in the PR body.
+
+## Behaviour
+
+- [ ] Every acceptance criterion of the ticket (Given-When-Then) is met and covered by at least one test with the same story.
+- [ ] Nothing outside the ticket's scope changed. A needed extra change gets its own ticket.
+- [ ] A half-finished feature is unreachable for users.
+
+## Quality gates
+
+- [ ] `./mvnw verify` passes locally: tests, ktlint, detekt, Konsist.
+- [ ] Tests were written first (tdd skill) and follow given-when-then.
+- [ ] No rule weakened: no test, lint rule or architecture check disabled, skipped or deleted to get green.
+
+## Code
+
+- [ ] Factory rules respected: block bodies, no comments, no default parameters, no `!!`.
+- [ ] Code sits in the right layer (hexagonal-architecture skill).
+- [ ] Endpoints follow rest-api-design, including Problem Details errors and the OpenAPI description.
+- [ ] No new dependency without the dependency-hygiene justification.
+- [ ] No secret, token, personal data or credentials in code, config, tests or logs.
+
+## Knowledge
+
+- [ ] New domain words added to the glossary; an architecture decision gets an ADR in `docs/adr/` (mattpocock-skills:domain-modeling).
+
+## Pull request
+
+- [ ] Branch named after the ticket (`feat/42-...` or `fix/42-...`), up to date with `main`.
+- [ ] PR body: what changed and why, how it was tested, `Closes #<issue>`, and any deviation from this checklist.
