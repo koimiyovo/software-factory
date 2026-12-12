@@ -76,7 +76,7 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 | Kotlin idioms | `kotlin-idioms` skill | detekt, review |
 | REST conventions, Problem Details errors | `rest-api-design` skill | tests, review |
 | Dependency hygiene | `dependency-hygiene` skill | Dependabot, weekly OWASP dependency-check |
-| Commit messages start with `[<branch>]` | `commit-message-prefix` rule | `prepare-commit-msg` (adds it) and `commit-msg` (checks it) hooks |
+| Commit messages start with `[<branch>]` | `commit-message-prefix` rule | `prepare-commit-msg` (adds it) and `commit-msg` (checks it) hooks, CI on every PR commit |
 | Trunk-based, no commit or push on `main`, no force push, no skipped checks or hooks | `branch-per-change` skill, rules | `PreToolUse` git guard hook |
 | Definition of done | `definition-of-done` skill | agent and review checklists |
 

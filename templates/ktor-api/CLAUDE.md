@@ -6,7 +6,7 @@ This project is built with the software factory (`kotlin-factory` plugin). Its r
 
 - Java 25, Maven wrapper: `./mvnw verify` runs the tests and the Konsist architecture tests. It must pass before any PR. It also installs the git hooks (`core.hooksPath=.githooks`).
 - Style: the pre-commit hook runs ktlint and detekt on the Kotlin files of each commit (CLI jars fetched once into `target/lint-tools`). Fix with `./mvnw ktlint:format`. CI runs the same checks as a backstop.
-- Commits: the message starts with `[<branch>] ` (`[feature/42-create-ticket] Reject a blank title`). The `prepare-commit-msg` hook adds it, the `commit-msg` hook checks it.
+- Commits: the message starts with `[<branch>] ` (`[feature/42-create-ticket] Reject a blank title`). The `prepare-commit-msg` hook adds it, the `commit-msg` hook checks it, and CI checks every commit of a PR.
 - Modules (Domain-Driven Design, hexagonal; see the `hexagonal-architecture` and `domain-driven-design` skills and `docs/adr/`):
   - `domain`: pure Kotlin. `model` (aggregates, entities, value objects, domain exceptions), `port.primary` (`XxxUseCase` interfaces with their `Command`/`Query`), `port.secondary` (interfaces the domain needs, named by role: `TaskRepository`, `Clock`).
   - `application`: one `XxxService` per `XxxUseCase` (`CreateTaskUseCase` → `CreateTaskService`). Plain Kotlin, no framework.
