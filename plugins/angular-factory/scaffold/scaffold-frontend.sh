@@ -130,13 +130,13 @@ enable_angular_factory_plugin() {
     step "angular-factory plugin in the project settings and the agent workflows"
     local settings="$project_root/.claude/settings.json"
     if [[ -f "$settings" ]] && ! grep -q 'angular-factory@software-factory' "$settings"; then
-        perl -0pi -e 's|^( *)"kotlin-factory\@software-factory": true|$1"kotlin-factory\@software-factory": true,\n$1"angular-factory\@software-factory": true|m' "$settings"
+        perl -0pi -e 's|^( *)"kotlin-api-factory\@software-factory": true|$1"kotlin-api-factory\@software-factory": true,\n$1"angular-factory\@software-factory": true|m' "$settings"
     fi
     local workflow
     for workflow in agent claude review; do
         local file="$project_root/.github/workflows/$workflow.yml"
         if [[ -f "$file" ]] && ! grep -q 'angular-factory@software-factory' "$file"; then
-            perl -0pi -e 's|^( *)kotlin-factory\@software-factory$|$1kotlin-factory\@software-factory\n$1angular-factory\@software-factory|m' "$file"
+            perl -0pi -e 's|^( *)kotlin-api-factory\@software-factory$|$1kotlin-api-factory\@software-factory\n$1angular-factory\@software-factory|m' "$file"
         fi
     done
 }

@@ -14,9 +14,14 @@
       "description": "Stack-independent core: ticket-to-PR agent flow, TDD, Given-When-Then, clean code, definition of done, shared coding rules, git guardrails."
     },
     {
-      "name": "kotlin-factory",
-      "source": "./plugins/kotlin-factory",
-      "description": "Kotlin stack: conventions, DDD in hexagonal modules (Konsist), REST API design, Ktor and Spring Boot templates. Depends on factory-core."
+      "name": "kotlin-core",
+      "source": "./plugins/kotlin-core",
+      "description": "Kotlin core shared by every Kotlin stack: conventions, DDD in hexagonal modules (Konsist), Kotlin idioms, ktlint and detekt. Depends on factory-core."
+    },
+    {
+      "name": "kotlin-api-factory",
+      "source": "./plugins/kotlin-api-factory",
+      "description": "Kotlin API stack: REST API design with a spec-first OpenAPI contract, Ktor and Spring Boot templates. Depends on kotlin-core."
     },
     {
       "name": "angular-factory",

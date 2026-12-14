@@ -4,7 +4,7 @@
 
 0. Install and sign in to the GitHub CLI: `brew install gh` then `gh auth login`. The spec and ticket skills publish to GitHub through it.
 1. Nothing to install globally: the plugins are enabled per project (see the README).
-2. In each factory project, install the plugins with `--scope project` (see the README), then check that `/factory-core:`, `/kotlin-factory:` and `/mattpocock-skills:` skills are listed (and `/angular-factory:` in a project with a frontend).
+2. In each factory project, install the plugins with `--scope project` (see the README), then check that `/factory-core:`, `/kotlin-core:`, `/kotlin-api-factory:` and `/mattpocock-skills:` skills are listed (and `/angular-factory:` in a project with a frontend).
 
 ## 2. The Factory board
 
