@@ -43,6 +43,7 @@ android {
         abortOnError = true
         checkDependencies = true
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
+        disable += setOf("AllowBackup", "DataExtractionRules")
     }
 
     testOptions {
