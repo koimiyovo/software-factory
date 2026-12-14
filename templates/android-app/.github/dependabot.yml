@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      gradle-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: io.nlopez.compose.rules:*
+        versions: ['>= 0.5.0']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

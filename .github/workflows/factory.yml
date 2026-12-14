@@ -36,6 +36,34 @@ jobs:
       - name: Style checks of the template (ktlint, detekt)
         run: ./mvnw -B -ntp ktlint:check detekt:check
 
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Verify the android-app template (tests, Robolectric, Konsist, Android Lint)
+        working-directory: templates/android-app
+        run: ./gradlew check
+
+      - name: Style checks of the template (ktlint with the Compose rules, detekt)
+        working-directory: templates/android-app
+        run: ./gradlew ktlintCheck detektCheck
+
+      - name: Scaffold an app with the latest stable versions and verify it
+        run: |
+          plugins/android-factory/scripts/scaffold-android-app.sh "$RUNNER_TEMP/app" pantry com.example.pantry "Garde-manger" 30
+          git -C "$RUNNER_TEMP/app" init -q -b main
+          plugins/android-factory/scripts/refresh-gradle-versions.sh "$RUNNER_TEMP/app"
+          cd "$RUNNER_TEMP/app" && ./gradlew check ktlintCheck detektCheck
+
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 30

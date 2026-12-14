@@ -14,7 +14,7 @@ expect() {
     fi
 }
 
-for template in ktor-api spring-boot-api; do
+for template in ktor-api spring-boot-api android-app; do
     repo="$(mktemp -d)"
     git -C "$repo" init -q -b main
     git -C "$repo" config user.email test@example.com

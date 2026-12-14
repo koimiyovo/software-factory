@@ -1,0 +1,28 @@
+{
+  "extraKnownMarketplaces": {
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
+    },
+    "software-factory": {
+      "source": {
+        "source": "github",
+        "repo": "koimiyovo/software-factory"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "mattpocock-skills@mattpocock": true,
+    "factory-core@software-factory": true,
+    "kotlin-core@software-factory": true,
+    "android-factory@software-factory": true
+  },
+  "permissions": {
+    "deny": [
+      "Skill(mattpocock-skills:tdd)",
+      "Skill(mattpocock-skills:tdd *)"
+    ]
+  }
+}
