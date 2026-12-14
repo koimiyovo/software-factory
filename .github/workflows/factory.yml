@@ -53,6 +53,10 @@ jobs:
         working-directory: templates/android-app
         run: ./gradlew check
 
+      - name: Android Lint report
+        if: failure()
+        run: cat templates/android-app/*/build/intermediates/lint_intermediate_text_report/*/*/lint-results-*.txt || true
+
       - name: Style checks of the template (ktlint with the Compose rules, detekt)
         working-directory: templates/android-app
         run: ./gradlew ktlintCheck detektCheck
