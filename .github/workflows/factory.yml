@@ -58,6 +58,9 @@ jobs:
           git -C "$RUNNER_TEMP/project" init -q
           plugins/angular-factory/scaffold/scaffold-frontend.sh "$RUNNER_TEMP/project" ${{ matrix.ui }}
 
+      - name: System libraries of the Playwright browser
+        run: npx --yes playwright install-deps chromium
+
       - name: Verify the project with its frontend
         working-directory: ${{ runner.temp }}/project
         run: ./mvnw -B -ntp verify

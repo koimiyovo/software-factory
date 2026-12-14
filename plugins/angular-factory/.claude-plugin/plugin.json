@@ -1,6 +1,6 @@
 {
   "name": "angular-factory",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Angular stack of the software factory: an Angular frontend module (latest stable, TypeScript strict, zoneless, signals) in light hexagonal features checked by ESLint, Knip for dead code, Vitest and Testing Library, types generated from the OpenAPI contract, npm audit and Dependabot.",
   "license": "Apache-2.0",
   "dependencies": [
