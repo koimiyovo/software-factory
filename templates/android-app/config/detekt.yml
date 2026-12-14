@@ -1,0 +1,49 @@
+style:
+  DataClassShouldBeImmutable:
+    active: true
+  MaxLineLength:
+    maxLineLength: 140
+  ForbiddenComment:
+    active: true
+  MagicNumber:
+    active: true
+    ignoreAnnotated: ['Preview']
+    ignorePropertyDeclaration: true
+  UnusedPrivateMember:
+    active: true
+    ignoreAnnotated: ['Preview']
+  UnusedPrivateClass:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UnusedParameter:
+    active: true
+  UnusedImports:
+    active: true
+  UseDataClass:
+    active: true
+  ReturnCount:
+    max: 2
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true
+  LateinitUsage:
+    active: true
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+  TooGenericExceptionThrown:
+    active: true
+complexity:
+  LongMethod:
+    threshold: 40
+  LongParameterList:
+    functionThreshold: 6
+    constructorThreshold: 7
+  CyclomaticComplexMethod:
+    threshold: 10
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9]*'

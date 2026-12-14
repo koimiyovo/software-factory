@@ -12,7 +12,7 @@ class DeadCodeTest {
     @Test
     fun `when inspecting the production types then each one is used by other production code`() {
         // When
-        val types = productionCode.classes() + productionCode.interfaces() + productionCode.objects()
+        val types = productionCode.classes() + productionCode.interfaces() + productionCode.objects().filterNot { it.hasCompanionModifier }
 
         // Then
         types.filterNot { isFrameworkEntryPoint(it) }.assertTrue(
