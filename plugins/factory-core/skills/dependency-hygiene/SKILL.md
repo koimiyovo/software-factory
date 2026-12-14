@@ -20,6 +20,7 @@ description: Add, upgrade or remove a third-party dependency safely (justify it,
 
 ## Upgrades and vulnerabilities
 
+- A new project starts with every version at its latest stable release: `new-api` and `new-frontend` run `refresh-action-versions.sh` (GitHub Actions), `refresh-maven-versions.sh` (Maven properties) and npm-check-updates (npm), so Dependabot has nothing to report on day one. The factory repository runs Dependabot on its own templates too.
 - Dependabot opens weekly upgrade PRs; treat them as any PR: verification must pass.
 - With a frontend, CI runs `npm audit --omit=dev --audit-level=high` on every PR: a high or critical vulnerability in a production npm package fails it. Fix with `npm update <package>` or an upgrade; dev tooling is left to Dependabot. Angular majors come from the weekly `Angular update` workflow, not Dependabot.
 - The weekly `Dependency check` workflow (OWASP dependency-check) fails on CVSS 7 or more. Fix by upgrading; if no fix exists, open an issue that explains the risk and the mitigation, and ask the user before suppressing anything.

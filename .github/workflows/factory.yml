@@ -22,9 +22,9 @@ jobs:
       run:
         working-directory: templates/${{ matrix.template }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -44,9 +44,9 @@ jobs:
       matrix:
         ui: [neutral, material, tailwind]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -70,7 +70,7 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Test the git guard hook
         run: plugins/factory-core/scripts/test-guard-git.sh

@@ -65,6 +65,10 @@ Claude Code keeps the downloaded plugin files in its plugin cache under `~/.clau
 - **Development**: `npm start` in `frontend/` (with `frontend/node` on the `PATH`) serves the app and proxies `/api` and `/health` to the API on port 8080.
 - **Not covered yet**: authentication, SSR, PWA, end-to-end tests, i18n, deployment, coverage thresholds.
 
+## Always the latest versions
+
+A new project starts on the latest stable release of everything Dependabot watches: `new-api` updates the GitHub Actions of the workflows (`factory-core/scripts/refresh-action-versions.sh`) and the Maven version properties (`kotlin-factory/scripts/refresh-maven-versions.sh`, no pre-releases), and `new-frontend` updates the npm packages with npm-check-updates (peer-compatible). Dependabot also runs on this repository's templates, so they stay current between projects.
+
 ## The flow in one picture
 
 ```

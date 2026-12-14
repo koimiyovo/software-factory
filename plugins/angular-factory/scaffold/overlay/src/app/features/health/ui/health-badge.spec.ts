@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/angular';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { HealthGateway } from '../application/health-gateway';
 import { HealthStatus } from '../domain/health-status';
 import { HealthBadge } from './health-badge';
@@ -29,5 +29,15 @@ describe('HealthBadge', () => {
 });
 
 function gatewayReporting(status: HealthStatus): HealthGateway {
-  return { currentStatus: () => { return of(status); } };
+  return new ReportingHealthGateway(status);
+}
+
+class ReportingHealthGateway extends HealthGateway {
+  constructor(private readonly status: HealthStatus) {
+    super();
+  }
+
+  override currentStatus(): Observable<HealthStatus> {
+    return of(this.status);
+  }
 }

@@ -15,6 +15,7 @@ main() {
     create_angular_workspace
     add_factory_tooling
     apply_ui_option
+    update_npm_packages
     format_sources
     wire_project_files
     echo "scaffold-frontend: done. Run ./mvnw verify from $project_root."
@@ -98,6 +99,13 @@ ignore_in_knip() {
     ' "$@"
 }
 
+update_npm_packages() {
+    step "npm packages to their latest stable versions (npm-check-updates, peer-compatible)"
+    cd "$frontend"
+    npx --yes npm-check-updates@latest --upgrade --target latest --peer --dep prod,dev --reject typescript
+    npm install --no-audit --no-fund
+}
+
 format_sources() {
     step "Prettier"
     cd "$frontend"
@@ -110,6 +118,7 @@ wire_project_files() {
     chmod +x "$project_root/.githooks/pre-commit-frontend"
     mkdir -p "$project_root/.github/workflows"
     cp "$scaffold_dir/project/angular-update.yml" "$project_root/.github/workflows/angular-update.yml"
+    "$(factory_core_script refresh-action-versions.sh)" "$project_root/.github/workflows/angular-update.yml"
     if [[ -f "$project_root/.github/dependabot.yml" ]] && ! grep -q 'directory: /frontend' "$project_root/.github/dependabot.yml"; then
         cat "$scaffold_dir/project/dependabot-npm.yml" >>"$project_root/.github/dependabot.yml"
     fi
@@ -129,6 +138,13 @@ enable_angular_factory_plugin() {
             perl -0pi -e 's|^( *)kotlin-factory\@software-factory$|$1kotlin-factory\@software-factory\n$1angular-factory\@software-factory|m' "$file"
         fi
     done
+}
+
+factory_core_script() {
+    local script
+    script="$(find "$scaffold_dir/../.." "$scaffold_dir/../../.." -maxdepth 4 -path '*factory-core*/scripts/*' -name "$1" 2>/dev/null | head -n 1)"
+    [[ -n "$script" ]] || fail "factory-core script $1 not found next to the angular-factory plugin"
+    echo "$script"
 }
 
 latest_node_lts() {

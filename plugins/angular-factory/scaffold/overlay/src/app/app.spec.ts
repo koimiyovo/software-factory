@@ -6,7 +6,7 @@ import { HealthGateway } from './features/health/application/health-gateway';
 describe('App', () => {
   it('given a reachable service when the app renders then it shows the service status', async () => {
     // Given
-    const gateway: HealthGateway = { currentStatus: () => { return of('UP' as const); } };
+    const gateway = new UpHealthGateway();
 
     // When
     await render(App, { providers: [{ provide: HealthGateway, useValue: gateway }] });
@@ -15,3 +15,9 @@ describe('App', () => {
     expect(screen.getByRole('status').textContent).toBe('Service up');
   });
 });
+
+class UpHealthGateway extends HealthGateway {
+  override currentStatus(): ReturnType<HealthGateway['currentStatus']> {
+    return of('UP');
+  }
+}
