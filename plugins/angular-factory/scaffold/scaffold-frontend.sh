@@ -7,6 +7,7 @@ ui="${2:?$usage}"
 scaffold_dir="$(cd "$(dirname "$0")" && pwd)"
 frontend="$project_root/frontend"
 frontend_plugin_version="2.0.2"
+help_plugin="org.apache.maven.plugins:maven-help-plugin:3.6.0"
 
 main() {
     check_preconditions
@@ -32,13 +33,16 @@ check_preconditions() {
 }
 
 write_maven_module() {
-    local node_version
+    local node_version parent_group_id parent_artifact_id parent_version
     node_version="$(latest_node_lts)"
+    parent_group_id="$(maven_expression project.groupId)"
+    parent_artifact_id="$(maven_expression project.artifactId)"
+    parent_version="$(maven_expression project.version)"
     step "Maven module frontend (frontend-maven-plugin $frontend_plugin_version, Node $node_version)"
     mkdir -p "$frontend"
-    sed -e "s|@PARENT_GROUP_ID@|$(maven_expression project.groupId)|" \
-        -e "s|@PARENT_ARTIFACT_ID@|$(maven_expression project.artifactId)|" \
-        -e "s|@PARENT_VERSION@|$(maven_expression project.version)|" \
+    sed -e "s|@PARENT_GROUP_ID@|$parent_group_id|" \
+        -e "s|@PARENT_ARTIFACT_ID@|$parent_artifact_id|" \
+        -e "s|@PARENT_VERSION@|$parent_version|" \
         -e "s|@FRONTEND_PLUGIN_VERSION@|$frontend_plugin_version|" \
         -e "s|@NODE_VERSION@|$node_version|" \
         "$scaffold_dir/maven/pom.xml.template" >"$frontend/pom.xml"
@@ -54,9 +58,10 @@ install_node() {
 
 create_angular_workspace() {
     step "Angular workspace from @angular/cli@latest"
-    local workspace
+    local workspace project_name
+    project_name="$(maven_expression project.artifactId)"
     workspace="$(mktemp -d)"
-    (cd "$workspace" && npm exec --yes -- @angular/cli@latest new "$(maven_expression project.artifactId)" \
+    (cd "$workspace" && npm exec --yes -- @angular/cli@latest new "$project_name" \
         --directory=app --defaults --interactive=false --style=scss --routing --ssr=false \
         --skip-git --package-manager=npm --ai-config=none)
     cp -R "$workspace/app/." "$frontend/"
@@ -149,14 +154,19 @@ factory_core_script() {
 }
 
 latest_node_lts() {
-    local version
-    version="$(curl -fsSL https://nodejs.org/dist/index.json | grep -m1 '"lts":"' | sed -E 's/.*"version":"(v[^"]+)".*/\1/')"
-    [[ "$version" == v* ]] || fail "could not read the latest Node LTS from nodejs.org"
+    local index version
+    index="$(curl -fsSL https://nodejs.org/dist/index.json)" || fail "could not download the Node release index from nodejs.org"
+    version="$(grep -m1 '"lts":"' <<<"$index" | sed -E 's/.*"version":"(v[^"]+)".*/\1/')"
+    [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "could not read the latest Node LTS from nodejs.org"
     echo "$version"
 }
 
 maven_expression() {
-    (cd "$project_root" && ./mvnw -q -B -ntp -N help:evaluate -Dexpression="$1" -DforceStdout)
+    local value
+    value="$(cd "$project_root" && ./mvnw -q -B -ntp -N "$help_plugin:evaluate" -Dexpression="$1" -DforceStdout)" ||
+        fail "Maven could not evaluate $1: $value"
+    [[ "$value" =~ ^[A-Za-z0-9._-]+$ ]] || fail "Maven returned an unexpected value for $1: $value"
+    echo "$value"
 }
 
 step() {
