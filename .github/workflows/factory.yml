@@ -9,7 +9,7 @@ on:
     - cron: '0 4 * * 1'
 
 env:
-  MAVEN_ARGS: -Daether.connector.http.retryHandler.count=8 -Daether.connector.http.retryHandler.interval=10000
+  MAVEN_ARGS: -Daether.transport.http.retryHandler.count=8 -Daether.transport.http.retryHandler.interval=10000 -Daether.transport.http.retryHandler.intervalMax=30000
 
 jobs:
   template:
