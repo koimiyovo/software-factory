@@ -1,0 +1,15 @@
+{
+  "name": "kotlin-core",
+  "version": "0.9.0",
+  "description": "Kotlin core of the software factory, shared by every Kotlin stack: Kotlin conventions, Domain-Driven Design in hexagonal modules checked by Konsist, Kotlin idioms, ktlint and detekt.",
+  "license": "Apache-2.0",
+  "dependencies": [
+    {
+      "name": "factory-core"
+    }
+  ],
+  "author": {
+    "name": "Koimi YOVO",
+    "url": "https://github.com/koimiyovo"
+  }
+}

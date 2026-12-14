@@ -8,7 +8,8 @@ An AI software factory for Kotlin applications (and their frontends), built on C
 |---|---|
 | `.claude-plugin/marketplace.json` | The `software-factory` Claude Code plugin marketplace |
 | `plugins/factory-core/` | The `factory-core` plugin, independent of the stack: ticket-to-PR agent flow, TDD, Given-When-Then, clean code, definition of done, shared coding rules, commit prefix and git guardrails |
-| `plugins/kotlin-factory/` | The `kotlin-factory` plugin (depends on `factory-core`): Kotlin conventions, hexagonal DDD checked by Konsist, REST API design, the backend templates |
+| `plugins/kotlin-core/` | The `kotlin-core` plugin (depends on `factory-core`), shared by every Kotlin stack: Kotlin conventions, hexagonal DDD checked by Konsist, Kotlin idioms |
+| `plugins/kotlin-api-factory/` | The `kotlin-api-factory` plugin (depends on `kotlin-core`): REST API design, the backend templates |
 | `plugins/angular-factory/` | The `angular-factory` plugin (depends on `factory-core`): an Angular frontend module added to an API project, on the latest stable Angular, with light hexagonal features checked by ESLint |
 | `templates/ktor-api/` | A Ktor REST API template: Maven, Java 25, Domain-Driven Design in hexagonal modules (`domain`, `application`, `infrastructure-*`, `main`), Konsist, ktlint and detekt in a pre-commit hook, CI, agent and review workflows |
 | `templates/spring-boot-api/` | The same with Spring Boot 4 (Spring MVC) instead of Ktor |
@@ -24,7 +25,8 @@ The plugins are enabled per project, not for every Claude Code session on the ma
 ```bash
 claude plugin install mattpocock-skills@mattpocock --scope project
 claude plugin install factory-core@software-factory --scope project
-claude plugin install kotlin-factory@software-factory --scope project
+claude plugin install kotlin-core@software-factory --scope project
+claude plugin install kotlin-api-factory@software-factory --scope project
 ```
 
   Start a new session (or `/reload-plugins`) and check `/plugin`: all three must show as enabled.
@@ -34,23 +36,26 @@ claude plugin install kotlin-factory@software-factory --scope project
 claude plugin marketplace add mattpocock/skills --scope project
 claude plugin marketplace add koimiyovo/software-factory --scope project
 claude plugin install factory-core@software-factory --scope project
-claude plugin install kotlin-factory@software-factory --scope project
+claude plugin install kotlin-core@software-factory --scope project
+claude plugin install kotlin-api-factory@software-factory --scope project
 ```
 
 A project with a frontend also installs `angular-factory@software-factory` the same way.
 
 Use `--scope local` instead to enable them in that project for you only, without committing anything (written to `.claude/settings.local.json`).
 
-- **Starting a new project** (before any project exists): load the plugins and their dependencies for one session only (without its dependencies, `kotlin-factory` stays disabled), then scaffold:
+- **Starting a new project** (before any project exists): load the plugins and their dependencies for one session only (without its dependencies, `kotlin-api-factory` stays disabled), then scaffold:
 
 ```bash
 git clone https://github.com/koimiyovo/software-factory ~/software-factory
 git clone https://github.com/mattpocock/skills ~/mattpocock-skills
-claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/factory-core --plugin-dir ~/software-factory/plugins/kotlin-factory
-# then, in the session: /kotlin-factory:new-api (Ktor or Spring Boot)
+claude --plugin-dir ~/mattpocock-skills --plugin-dir ~/software-factory/plugins/factory-core --plugin-dir ~/software-factory/plugins/kotlin-core --plugin-dir ~/software-factory/plugins/kotlin-api-factory
+# then, in the session: /kotlin-api-factory:new-api (Ktor or Spring Boot)
 ```
 
 Claude Code keeps the downloaded plugin files in its plugin cache under `~/.claude/plugins`, but they are only loaded in the projects that enable them.
+
+**Projects that installed `kotlin-factory`** (before 0.9.0): the plugin was split into `kotlin-core` and `kotlin-api-factory`. In `.claude/settings.json` and in the `plugins:` list of the `agent`, `claude` and `review` workflows, replace `kotlin-factory@software-factory` with `kotlin-core@software-factory` and `kotlin-api-factory@software-factory`, then run `claude plugin uninstall kotlin-factory@software-factory --scope project` and install the two new plugins.
 
 `factory-core` depends on `mattpocock-skills` (grill-me, to-spec, to-tickets, code-review, domain-modeling, codebase-design, improve-codebase-architecture, diagnosing-bugs), which installs with it. Its `tdd` skill is denied in the templates' `.claude/settings.json` (`"permissions": {"deny": ["Skill(mattpocock-skills:tdd)"]}`): the factory's own `tdd` skill is the only one.
 
@@ -67,7 +72,7 @@ Claude Code keeps the downloaded plugin files in its plugin cache under `~/.clau
 
 ## Always the latest versions
 
-A new project starts on the latest stable release of everything Dependabot watches: `new-api` updates the GitHub Actions of the workflows (`factory-core/scripts/refresh-action-versions.sh`) and the Maven version properties (`kotlin-factory/scripts/refresh-maven-versions.sh`, no pre-releases), and `new-frontend` updates the npm packages with npm-check-updates (peer-compatible). Dependabot also runs on this repository's templates, so they stay current between projects.
+A new project starts on the latest stable release of everything Dependabot watches: `new-api` updates the GitHub Actions of the workflows (`factory-core/scripts/refresh-action-versions.sh`) and the Maven version properties (`kotlin-api-factory/scripts/refresh-maven-versions.sh`, no pre-releases), and `new-frontend` updates the npm packages with npm-check-updates (peer-compatible). Dependabot also runs on this repository's templates, so they stay current between projects.
 
 ## The flow in one picture
 
@@ -113,13 +118,14 @@ grill-me ──► to-spec ──► to-tickets ──► GitHub issues (Backlog
 |---|---|
 | `factory-core:implement-ticket` | Agent: one issue to one pull request |
 | `factory-core:review-pull-request` | Agent: review a PR against its ticket and the standards |
-| `kotlin-factory:new-api` | Scaffold a new API from a template (Ktor or Spring Boot) |
+| `kotlin-api-factory:new-api` | Scaffold a new API from a template (Ktor or Spring Boot) |
 | `angular-factory:new-frontend` | Add an Angular frontend module to an API project (neutral, Material or Tailwind) |
 | `angular-factory:update-angular` | Agent: update Angular to the latest stable version |
 | `factory-core:onboard-repo` | Connect a repository to the factory |
 | `factory-core`: `tdd`, `given-when-then`, `clean-code`, `branch-per-change` | How code and tests are written |
 | `factory-core`: `dependency-hygiene`, `definition-of-done` | Standards for every stack |
-| `kotlin-factory`: `hexagonal-architecture`, `domain-driven-design`, `kotlin-idioms`, `rest-api-design` | Kotlin standards |
+| `kotlin-core`: `hexagonal-architecture`, `domain-driven-design`, `kotlin-idioms` | Kotlin standards |
+| `kotlin-api-factory`: `rest-api-design` | REST API standards |
 | `angular-factory`: `angular-hexagonal` | Angular standards |
 
 ## License

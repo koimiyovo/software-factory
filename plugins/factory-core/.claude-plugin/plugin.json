@@ -1,6 +1,6 @@
 {
   "name": "factory-core",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Stack-independent core of the software factory: the ticket-to-PR agent flow, TDD and Given-When-Then tests, clean code, definition of done, shared coding rules, commit prefix and git guardrails.",
   "license": "Apache-2.0",
   "dependencies": [

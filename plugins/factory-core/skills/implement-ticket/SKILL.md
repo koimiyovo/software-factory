@@ -17,7 +17,7 @@ You implement exactly one ticket and open one pull request. A human reviews and 
 ## 2. Build it
 
 1. Create the branch with the branch-per-change skill: `feature/<number>-<short-description>` or `fix/<number>-<short-description>`.
-2. Use the skills of the stack you touch. Kotlin backend (kotlin-factory): model with domain-driven-design, place with hexagonal-architecture, design endpoints with rest-api-design. Angular frontend (angular-factory): place with angular-hexagonal. For dependencies, dependency-hygiene.
+2. Use the skills of the stack you touch. Kotlin (kotlin-core): model with domain-driven-design, place with hexagonal-architecture; Kotlin API (kotlin-api-factory): design endpoints with rest-api-design. Angular frontend (angular-factory): place with angular-hexagonal. For dependencies, dependency-hygiene.
 3. Work test-first with the tdd and given-when-then skills, one acceptance criterion at a time. In the refactor step, apply the clean-code skill: names, small functions, stepdown order. Commit after each green step with a message saying the behaviour added; the hooks prefix it with `[<branch>]` (commit-message-prefix rule).
 4. Stay inside the ticket. Anything else you notice goes into a comment on the issue, not into the code.
 

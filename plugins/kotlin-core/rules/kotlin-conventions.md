@@ -39,7 +39,7 @@ Declare every property with `val`. Expose `List`, `Set` and `Map`, never `Mutabl
 
 ## Dead code
 
-Konsist `DeadCodeTest`: a production class, interface, object or top-level function referenced nowhere else in production fails. Exempt: `main` and the classes Spring discovers (`@SpringBootApplication`, `@RestController`, `@RestControllerAdvice`, `@Configuration`). detekt `UnusedPrivateMember`, `UnusedPrivateClass`, `UnusedPrivateProperty`, `UnusedParameter`, `UnusedImports`.
+Konsist `DeadCodeTest`: a production class, interface, object or top-level function referenced nowhere else in production fails. Exempt: `main` and the classes a framework discovers on its own (Spring: `@SpringBootApplication`, `@RestController`, `@RestControllerAdvice`, `@Configuration`). detekt `UnusedPrivateMember`, `UnusedPrivateClass`, `UnusedPrivateProperty`, `UnusedParameter`, `UnusedImports`.
 
 ## Stepdown order
 
