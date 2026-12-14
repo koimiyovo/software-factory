@@ -53,4 +53,4 @@ TypeScript `strict`, Angular `strictTemplates`, typescript-eslint `strictTypeChe
 
 ## Angular
 
-Standalone components, `ChangeDetectionStrategy.OnPush`, `inject()` instead of constructor injection, signals (`signal`, `computed`, `input`, `output`, `toSignal`) instead of mutable fields, built-in control flow (`@if`, `@for`, `@switch`), no zone.js. Templates follow `@angular-eslint/template` accessibility rules. Component selectors start with `app-`.
+Standalone components, `ChangeDetectionStrategy.OnPush`, `inject()` instead of constructor injection, signals (`signal`, `computed`, `input`, `output`, `toSignal`) instead of mutable fields, built-in control flow (`@if`, `@for`, `@switch`), no zone.js. Templates follow `@angular-eslint/template` accessibility rules. Colors: text and UI meet WCAG 2.2 AA contrast in the light and the dark scheme, and no information is carried by color alone (add text or an icon next to a red/green status). `frontend/e2e/accessibility.spec.ts` runs axe-core in Chromium on every screen; add each new screen to its `screens` list. Component selectors start with `app-`.

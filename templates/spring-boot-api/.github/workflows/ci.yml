@@ -31,6 +31,10 @@ jobs:
           BRANCH: ${{ github.event.pull_request.head.ref }}
         run: .github/scripts/check-commit-prefix.sh
 
+      - name: System libraries of the Playwright browser
+        if: hashFiles('frontend/package-lock.json') != ''
+        run: npx --yes playwright install-deps chromium
+
       - name: Build, test and Konsist
         run: ./mvnw -B -ntp verify
 

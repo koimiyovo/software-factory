@@ -24,6 +24,7 @@ editJson('package.json', (pkg) => {
     'pretest:ci': 'npm run generate:api',
     'test:ci': 'ng test --watch=false',
     test: 'ng test',
+    e2e: 'playwright test',
   };
   pkg['lint-staged'] = {
     'src/**/*.{ts,html}': ['eslint --max-warnings=0', 'prettier --check'],
@@ -44,8 +45,8 @@ editJson('angular.json', (angular) => {
   return angular;
 });
 
-appendFileSync(join(frontend, '.gitignore'), '\n# Software factory\n/node\n/target\n/src/generated\n');
-writeFileSync(join(frontend, '.prettierignore'), 'node\ntarget\nsrc/generated\npackage-lock.json\n');
+appendFileSync(join(frontend, '.gitignore'), '\n# Software factory\n/node\n/target\n/src/generated\n/test-results\n/playwright-report\n');
+writeFileSync(join(frontend, '.prettierignore'), 'node\ntarget\nsrc/generated\ntest-results\nplaywright-report\npackage-lock.json\n');
 
 function editJson(file, change) {
   const path = join(frontend, file);

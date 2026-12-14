@@ -64,12 +64,13 @@ create_angular_workspace() {
 }
 
 add_factory_tooling() {
-    step "ESLint, boundaries, Knip, OpenAPI types, Testing Library, lint-staged"
+    step "ESLint, boundaries, Knip, OpenAPI types, Testing Library, Playwright with axe-core, lint-staged"
     cd "$frontend"
     npx --no-install ng add angular-eslint --skip-confirmation
     npm install --save-dev --no-audit --no-fund \
         eslint-plugin-boundaries eslint-import-resolver-typescript eslint-config-prettier \
-        knip @hey-api/openapi-ts @testing-library/angular @testing-library/dom lint-staged
+        knip @hey-api/openapi-ts @testing-library/angular @testing-library/dom lint-staged \
+        @playwright/test @axe-core/playwright
     npm uninstall --no-audit --no-fund @angular/forms
     node "$scaffold_dir/apply-overlay.mjs" "$frontend"
 }
