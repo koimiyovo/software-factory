@@ -61,6 +61,8 @@ dependencies {
     implementation(libs.androidx.compose.foundation)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
